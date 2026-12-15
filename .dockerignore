@@ -1,0 +1,19 @@
+# Security & VCS exclusions (never bundle secrets or repo history into Docker images)
+.git
+.github
+.env
+.env.*
+*.log
+deploy/
+**/*.pem
+**/*.key
+*.dump
+
+# Non-backend project directories and local caches
+android/
+design/
+.impeccable/
+.playwright-cli/
+backend/node_modules/
+backend/tests/
+*.md

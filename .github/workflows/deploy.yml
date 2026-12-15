@@ -1,0 +1,67 @@
+name: Desplegar
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: desplegar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: pruebas
+          POSTGRES_USER: pruebas
+          POSTGRES_PASSWORD: pruebas
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pruebas -d pruebas" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: bun install --frozen-lockfile
+      - name: Typecheck backend
+        working-directory: backend
+        run: bun run typecheck
+      - name: Run unit and PostgreSQL integration tests
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql://pruebas:pruebas@127.0.0.1:5432/pruebas
+        run: bun test
+
+  vps:
+    needs: pruebas
+    uses: JuanRZAR/infra-vps-tecnomovil/.github/workflows/deploy.yml@v1
+    with:
+      proyecto: dhextras
+      dockerfile: backend/Dockerfile
+      contexto: .
+      env_prueba: |
+        JWT_SECRET=ci-smoke-test-only-not-for-production-32chars
+        APP_TIMEZONE=America/Guayaquil
+        LOG_LEVEL=INFO
+      # Placeholder domain until confirmed in infra-vps-tecnomovil/projects.yml
+      url_salud: https://api.dhextras.PENDIENTE/health
+      desplegar: ${{ github.event_name != 'pull_request' }}
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

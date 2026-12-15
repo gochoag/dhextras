@@ -1,0 +1,39 @@
+# Production compose for Tecnomovil VPS (Solo API + shared PostgreSQL 17 on infra network).
+# IMAGE, HOST_PORT, and PROYECTO are injected by the VPS deployment pipeline.
+services:
+  app:
+    image: ${IMAGE}
+    user: "10001:10001"
+    env_file: /srv/apps/${PROYECTO}/.env
+    ports:
+      - "127.0.0.1:${HOST_PORT}:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    pids_limit: 200
+    restart: unless-stopped
+    stop_grace_period: 20s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    networks: [infra]
+
+  migrate:
+    profiles: ["migrate"]
+    image: ${IMAGE}
+    user: "10001:10001"
+    env_file: /srv/apps/${PROYECTO}/.env
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    command: ["bun", "run", "src/shared/infrastructure/db/migrate.ts"]
+    networks: [infra]
+
+networks:
+  infra:
+    external: true

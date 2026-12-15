@@ -1,0 +1,22 @@
+{
+  "name": "dhextras-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/main.ts",
+    "migrate": "bun run src/shared/infrastructure/db/migrate.ts",
+    "bootstrap-superadmin": "bun run src/cli/bootstrap-superadmin.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.15",
+    "@types/pg": "^8.15.4",
+    "typescript": "^5.8.3"
+  }
+}
