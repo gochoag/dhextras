@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T08:15:00Z",
+  "title": "Design System: DH Extras",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Agricultural Deep Green",
+        "canonical": "#14532D",
+        "tonalRamp": ["#061F10", "#0A2E18", "#0F4022", "#14532D", "#257A46", "#6EE798", "#CBE8D2", "#EAF6ED"]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Agricultural Deep Green Hover",
+        "canonical": "#0F4022",
+        "tonalRamp": ["#061F10", "#0A2E18", "#0F4022", "#14532D", "#257A46", "#6EE798", "#CBE8D2", "#EAF6ED"]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "Pure Daylight White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#EBF1E7", "#FFFFFF"]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Leaf Tint Container",
+        "canonical": "#CBE8D2",
+        "tonalRamp": ["#061F10", "#0A2E18", "#0F4022", "#14532D", "#257A46", "#6EE798", "#CBE8D2", "#EAF6ED"]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "Forest Night Ink",
+        "canonical": "#0A2E18",
+        "tonalRamp": ["#061F10", "#0A2E18", "#0F4022", "#14532D", "#257A46", "#6EE798", "#CBE8D2", "#EAF6ED"]
+      },
+      "snackbar-action": {
+        "role": "primary",
+        "displayName": "Undo Mint Action",
+        "canonical": "#6EE798",
+        "tonalRamp": ["#061F10", "#0A2E18", "#0F4022", "#14532D", "#257A46", "#6EE798", "#CBE8D2", "#EAF6ED"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Harvest Earth Ochre",
+        "canonical": "#7C3F00",
+        "tonalRamp": ["#2A1400", "#3B1D00", "#5E2F00", "#7C3F00", "#B46519", "#E5A55D", "#FDE2C4", "#FFF4E6"]
+      },
+      "secondary-hover": {
+        "role": "secondary",
+        "displayName": "Harvest Earth Ochre Hover",
+        "canonical": "#5E2F00",
+        "tonalRamp": ["#2A1400", "#3B1D00", "#5E2F00", "#7C3F00", "#B46519", "#E5A55D", "#FDE2C4", "#FFF4E6"]
+      },
+      "on-secondary": {
+        "role": "secondary",
+        "displayName": "Pure Daylight White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#F3EBE1", "#FFFFFF"]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Warm Apricot Container",
+        "canonical": "#FDE2C4",
+        "tonalRamp": ["#2A1400", "#3B1D00", "#5E2F00", "#7C3F00", "#B46519", "#E5A55D", "#FDE2C4", "#FFF4E6"]
+      },
+      "on-secondary-container": {
+        "role": "secondary",
+        "displayName": "Dark Bark Ink",
+        "canonical": "#3B1D00",
+        "tonalRamp": ["#2A1400", "#3B1D00", "#5E2F00", "#7C3F00", "#B46519", "#E5A55D", "#FDE2C4", "#FFF4E6"]
+      },
+      "admin-header": {
+        "role": "tertiary",
+        "displayName": "Superadmin Deep Slate Header",
+        "canonical": "#1B2A38",
+        "tonalRamp": ["#0B141D", "#0F1B26", "#142738", "#1B2A38", "#1F3A52", "#4E6E8B", "#DCE6F0", "#F3F6F9"]
+      },
+      "admin-on-header": {
+        "role": "tertiary",
+        "displayName": "Superadmin Header White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#0F1B26", "#1B2A38", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#FFFFFF"]
+      },
+      "admin-primary": {
+        "role": "tertiary",
+        "displayName": "Superadmin Slate Primary",
+        "canonical": "#1F3A52",
+        "tonalRamp": ["#0B141D", "#0F1B26", "#142738", "#1F3A52", "#355C7E", "#6C93B5", "#DCE6F0", "#F3F6F9"]
+      },
+      "admin-primary-hover": {
+        "role": "tertiary",
+        "displayName": "Superadmin Slate Hover",
+        "canonical": "#142738",
+        "tonalRamp": ["#0B141D", "#0F1B26", "#142738", "#1F3A52", "#355C7E", "#6C93B5", "#DCE6F0", "#F3F6F9"]
+      },
+      "admin-container": {
+        "role": "tertiary",
+        "displayName": "Slate Tint Container",
+        "canonical": "#DCE6F0",
+        "tonalRamp": ["#0B141D", "#0F1B26", "#142738", "#1F3A52", "#355C7E", "#6C93B5", "#DCE6F0", "#F3F6F9"]
+      },
+      "admin-on-container": {
+        "role": "tertiary",
+        "displayName": "Deep Slate Ink",
+        "canonical": "#0F1B26",
+        "tonalRamp": ["#0B141D", "#0F1B26", "#142738", "#1F3A52", "#355C7E", "#6C93B5", "#DCE6F0", "#F3F6F9"]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Field Crimson",
+        "canonical": "#9B1C1C",
+        "tonalRamp": ["#3D0707", "#5C0B0B", "#7F1515", "#9B1C1C", "#C83A3A", "#EA7D7D", "#FEE2E2", "#FFF5F5"]
+      },
+      "error-hover": {
+        "role": "tertiary",
+        "displayName": "Field Crimson Hover",
+        "canonical": "#7F1515",
+        "tonalRamp": ["#3D0707", "#5C0B0B", "#7F1515", "#9B1C1C", "#C83A3A", "#EA7D7D", "#FEE2E2", "#FFF5F5"]
+      },
+      "on-error": {
+        "role": "tertiary",
+        "displayName": "Error Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#3D0707", "#5C0B0B", "#7F1515", "#9B1C1C", "#C83A3A", "#EA7D7D", "#FEE2E2", "#FFFFFF"]
+      },
+      "error-container": {
+        "role": "tertiary",
+        "displayName": "Rose Alert Container",
+        "canonical": "#FEE2E2",
+        "tonalRamp": ["#3D0707", "#5C0B0B", "#7F1515", "#9B1C1C", "#C83A3A", "#EA7D7D", "#FEE2E2", "#FFF5F5"]
+      },
+      "on-error-container": {
+        "role": "tertiary",
+        "displayName": "Burgundy Error Ink",
+        "canonical": "#5C0B0B",
+        "tonalRamp": ["#3D0707", "#5C0B0B", "#7F1515", "#9B1C1C", "#C83A3A", "#EA7D7D", "#FEE2E2", "#FFF5F5"]
+      },
+      "warning-bg": {
+        "role": "tertiary",
+        "displayName": "Amber Signal Surface",
+        "canonical": "#FEF3C7",
+        "tonalRamp": ["#381F00", "#5C3200", "#7A4400", "#925600", "#C57E12", "#F2BD46", "#FEF3C7", "#FFFBEB"]
+      },
+      "warning-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Signal Ink",
+        "canonical": "#5C3200",
+        "tonalRamp": ["#381F00", "#5C3200", "#7A4400", "#925600", "#C57E12", "#F2BD46", "#FEF3C7", "#FFFBEB"]
+      },
+      "warning-border": {
+        "role": "tertiary",
+        "displayName": "Amber Signal Border",
+        "canonical": "#925600",
+        "tonalRamp": ["#381F00", "#5C3200", "#7A4400", "#925600", "#C57E12", "#F2BD46", "#FEF3C7", "#FFFBEB"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Daylight Field Ground",
+        "canonical": "#F6F8F4",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Crisp Elevated Card",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#EBF1E7", "#FFFFFF"]
+      },
+      "surface-container-low": {
+        "role": "neutral",
+        "displayName": "Soft Sage Band",
+        "canonical": "#EBF1E7",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#EBF1E7", "#F6F8F4"]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Muted Sage Fill",
+        "canonical": "#DDE7D6",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Forest Charcoal Ink",
+        "canonical": "#111C12",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Moss Slate Ink",
+        "canonical": "#344736",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Field Border Outline",
+        "canonical": "#526654",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "outline-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Sage Divider",
+        "canonical": "#B6C5B4",
+        "tonalRamp": ["#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#DDE7D6", "#F6F8F4"]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Daylight Modal Scrim",
+        "canonical": "rgba(17, 28, 18, 0.56)",
+        "tonalRamp": ["#0B120C", "#111C12", "#243426", "#344736", "#526654", "#849B87", "#B6C5B4", "#F6F8F4"]
+      },
+      "days-surface": {
+        "role": "neutral",
+        "displayName": "Warm Parchment Ground",
+        "canonical": "#FAF7F2",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "days-surface-container-low": {
+        "role": "neutral",
+        "displayName": "Sand Low Band",
+        "canonical": "#F3EBE1",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#F3EBE1", "#FAF7F2"]
+      },
+      "days-surface-container-high": {
+        "role": "neutral",
+        "displayName": "Clay High Fill",
+        "canonical": "#EAE0D2",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "days-on-surface": {
+        "role": "neutral",
+        "displayName": "Umber Charcoal Ink",
+        "canonical": "#1C150E",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "days-on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Warm Bark Ink",
+        "canonical": "#4A3A2B",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "days-outline": {
+        "role": "neutral",
+        "displayName": "Soil Border Outline",
+        "canonical": "#6E5844",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "days-outline-subtle": {
+        "role": "neutral",
+        "displayName": "Warm Sand Divider",
+        "canonical": "#D1C0AE",
+        "tonalRamp": ["#1C150E", "#33271C", "#4A3A2B", "#6E5844", "#9E8772", "#D1C0AE", "#EAE0D2", "#FAF7F2"]
+      },
+      "admin-surface": {
+        "role": "neutral",
+        "displayName": "Cool Slate Mist Ground",
+        "canonical": "#F3F6F9",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      },
+      "admin-surface-low": {
+        "role": "neutral",
+        "displayName": "Ice Slate Band",
+        "canonical": "#E6EDF4",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      },
+      "admin-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Slate Ink",
+        "canonical": "#121B24",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      },
+      "admin-ink-variant": {
+        "role": "neutral",
+        "displayName": "Steel Slate Ink",
+        "canonical": "#334556",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      },
+      "admin-outline": {
+        "role": "neutral",
+        "displayName": "Slate Border Outline",
+        "canonical": "#4E6275",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      },
+      "admin-outline-subtle": {
+        "role": "neutral",
+        "displayName": "Cool Slate Divider",
+        "canonical": "#B8C7D6",
+        "tonalRamp": ["#121B24", "#223140", "#334556", "#4E6275", "#8396A8", "#B8C7D6", "#E6EDF4", "#F3F6F9"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Login screen brand title (DH Extras) at permanent 130% scale."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Top App Bar titles (26px worker sections, 24px Superadmin console)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog titles, sheet headings, settings headings, worker full names, letter keys, and numpad keys."
+      },
+      "ledger-code": {
+        "displayName": "Ledger Code",
+        "purpose": "Literal DD/MM/YYYY LOTE A10-B20-C02 entries, pinned single-line preview, selected lot chips, and boss reports with tabular numerals."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Outlined text, password, search, date, and select fields (20px standard, 18px compact admin filters)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Plain-Spanish guidance copy, dialog bodies, helper text, past-month archive notices, and account lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Bottom navigation labels, calm top-right status badges, section/owner tags, month nav, and secondary action controls."
+      }
+    },
+    "shadows": [
+      {
+        "name": "snackbar-lift",
+        "value": "0 10px 24px rgba(0, 0, 0, 0.25)",
+        "purpose": "Floating dark-inverted confirmation and Undo snackbar hovering 78px above the bottom edge."
+      },
+      {
+        "name": "notification-lift",
+        "value": "0 14px 32px rgba(17, 28, 18, 0.28)",
+        "purpose": "Heads-up daily reminder banner floating over the Top App Bar with a 2px primary border."
+      },
+      {
+        "name": "choice-inner-ring",
+        "value": "inset 0 0 0 1px var(--section-accent)",
+        "purpose": "Inner border reinforcement inside active reminder-hour and date choice buttons without casting a drop shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Fast tactile button press feedback, switch thumb travel, nav pill highlight, and modal dialog entrance."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Full-height guided entry editor and compact boss-report sheet slide-up entrance."
+      },
+      {
+        "name": "press-duration",
+        "value": "130ms",
+        "purpose": "Tactile scale-down press response (scale 0.95 to 0.98) across buttons, chips, and keypad keys."
+      },
+      {
+        "name": "state-duration",
+        "value": "180ms",
+        "purpose": "Reminder switch thumb slide, bottom-nav indicator transition, and centered dialog entrance."
+      },
+      {
+        "name": "sheet-duration",
+        "value": "200ms",
+        "purpose": "Editor and report sheet entrance; collapses to 0.01ms under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "android-viewport",
+        "value": "390px"
+      },
+      {
+        "name": "mobile-direct",
+        "value": "480px"
+      },
+      {
+        "name": "compact-host",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button (Hours)",
+      "kind": "button",
+      "refersTo": "button-primary-xl",
+      "description": "Focal 64px agricultural green CTA used at the top of Hours screens and as the editor Save footer.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon-lg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg><span>Anotar horas extras</span></button>",
+      "css": ".ds-btn-primary { width: 100%; min-height: 64px; padding: 14px 16px; border-radius: var(--radius-card, 16px); border: 2px solid transparent; background-color: var(--primary, #14532D); color: var(--on-primary, #FFFFFF); font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); font-size: 22px; font-weight: 700; line-height: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 140ms ease; } .ds-btn-primary .ds-icon-lg { width: 28px; height: 28px; flex-shrink: 0; } @media (hover: hover) and (pointer: fine) { .ds-btn-primary:hover { background-color: var(--primary-hover, #0F4022); } } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus-ring, #0A2E18); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Action Button (Days)",
+      "kind": "button",
+      "refersTo": "button-primary-days-xl",
+      "description": "Focal 64px harvest earth ochre CTA separating Days screens unmistakably from Hours.",
+      "html": "<button type=\"button\" class=\"ds-btn-days\"><svg class=\"ds-icon-lg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg><span>Anotar día extra</span></button>",
+      "css": ".ds-btn-days { width: 100%; min-height: 64px; padding: 14px 16px; border-radius: var(--radius-card, 16px); border: 2px solid transparent; background-color: var(--secondary, #7C3F00); color: var(--on-secondary, #FFFFFF); font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); font-size: 22px; font-weight: 700; line-height: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 140ms ease; } .ds-btn-days .ds-icon-lg { width: 28px; height: 28px; flex-shrink: 0; } @media (hover: hover) and (pointer: fine) { .ds-btn-days:hover { background-color: var(--secondary-hover, #5E2F00); } } .ds-btn-days:active { transform: scale(0.97); } .ds-btn-days:focus-visible { outline: 3px solid #3B1D00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Superadmin Primary Button",
+      "kind": "button",
+      "refersTo": "button-admin-lg",
+      "description": "60px deep-slate action CTA used exclusively inside the Superadmin console with zero Hours-green bleed.",
+      "html": "<button type=\"button\" class=\"ds-btn-admin\"><svg class=\"ds-icon-md\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"8.5\" cy=\"7\" r=\"4\"></circle><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"14\"></line><line x1=\"23\" y1=\"11\" x2=\"17\" y2=\"11\"></line></svg><span>Crear trabajador</span></button>",
+      "css": ".ds-btn-admin { width: 100%; min-height: 60px; padding: 12px 16px; border-radius: var(--radius-card, 16px); border: 2px solid transparent; background-color: var(--admin-primary, #1F3A52); color: var(--admin-on-header, #FFFFFF); font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); font-size: 20px; font-weight: 700; line-height: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 140ms ease; } .ds-btn-admin .ds-icon-md { width: 24px; height: 24px; flex-shrink: 0; } @media (hover: hover) and (pointer: fine) { .ds-btn-admin:hover { background-color: var(--admin-primary-hover, #142738); } } .ds-btn-admin:active { transform: scale(0.97); } .ds-btn-admin:focus-visible { outline: 3px solid var(--admin-primary, #1F3A52); outline-offset: 2px; }"
+    },
+    {
+      "name": "Calm Top-Right Status Badges",
+      "kind": "chip",
+      "refersTo": "status-pill-synced",
+      "description": "Sole connectivity indicator replacing alarming offline banners: check (Respaldado), exclamation (Sin internet), and cross (Sin conexión).",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-sync-pill ds-sync-ok\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg><span>Respaldado</span></span><span class=\"ds-sync-pill ds-sync-offline\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"14\"></line><circle cx=\"12\" cy=\"19\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span>Sin internet</span></span><span class=\"ds-sync-pill ds-sync-error\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg><span>Sin conexión</span></span></div>",
+      "css": ".ds-status-row { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-sync-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--radius-tag, 8px); border: 1.5px solid transparent; font-size: 16px; font-weight: 700; line-height: 1.3; white-space: nowrap; } .ds-sync-pill .ds-icon-sm { width: 20px; height: 20px; flex-shrink: 0; } .ds-sync-ok { background-color: var(--primary-container, #CBE8D2); color: var(--on-primary-container, #0A2E18); } .ds-sync-offline { background-color: var(--warning-bg, #FEF3C7); color: var(--warning-ink, #5C3200); border-color: var(--warning-border, #925600); } .ds-sync-error { background-color: var(--error-container, #FEE2E2); color: var(--on-error-container, #5C0B0B); border-color: var(--error, #9B1C1C); }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "58px outlined Material 3 field at permanent 130% scale with bold 20px Spanish label and 20px Medium text.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-worker-fullname\">Nombre y Apellido</label><input id=\"ds-worker-fullname\" type=\"text\" class=\"ds-input\" value=\"Carlos Mendoza\" placeholder=\"Ej. Luis Herrera\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-field-label { font-size: 20px; font-weight: 700; color: var(--on-surface, #111C12); } .ds-input { width: 100%; min-height: 58px; padding: 12px 14px; border-radius: var(--radius-control, 12px); border: 2px solid var(--outline, #526654); background-color: var(--surface-container, #FFFFFF); color: var(--on-surface, #111C12); font-family: inherit; font-size: 20px; font-weight: 500; line-height: 1.35; caret-color: var(--primary, #14532D); } .ds-input::placeholder { color: var(--on-surface-variant, #344736); opacity: 0.9; } .ds-input:focus-visible { outline: 3px solid var(--focus-ring, #0A2E18); outline-offset: 2px; border-color: var(--primary, #14532D); }"
+    },
+    {
+      "name": "Ledger Entry Card",
+      "kind": "card",
+      "refersTo": "entry-card",
+      "description": "Flat 16px-radius entry card rendering the 22px literal DD/MM/YYYY LOTE line with two-up 54px Edit and Delete actions.",
+      "html": "<article class=\"ds-entry-card\"><div class=\"ds-entry-header\"><span class=\"ds-entry-date\">Lunes 14 de diciembre</span></div><p class=\"ds-entry-literal\"><span>14/12/2026</span> <span>LOTE A10-B20-C02</span></p><div class=\"ds-entry-actions\"><button type=\"button\" class=\"ds-entry-btn\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"></path></svg><span>Editar</span></button><button type=\"button\" class=\"ds-entry-btn ds-entry-btn-del\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"3 6 5 6 21 6\"></polyline><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"></path><path d=\"M10 11v6\"></path><path d=\"M14 11v6\"></path></svg><span>Borrar</span></button></div></article>",
+      "css": ".ds-entry-card { background-color: var(--surface-container, #FFFFFF); border: 2px solid var(--outline-subtle, #B6C5B4); border-radius: var(--radius-card, 16px); padding: 14px; display: flex; flex-direction: column; gap: 10px; font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-entry-date { font-size: 18px; font-weight: 700; color: var(--on-surface-variant, #344736); font-variant-numeric: tabular-nums; } .ds-entry-literal { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--on-surface, #111C12); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; } .ds-entry-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ds-entry-btn { min-height: 54px; padding: 8px 10px; border-radius: var(--radius-control, 12px); border: 2px solid var(--outline, #526654); background-color: var(--surface-container-low, #EBF1E7); color: var(--on-surface, #111C12); font-family: inherit; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: transform 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color 140ms ease; } .ds-entry-btn-del { color: var(--error, #9B1C1C); border-color: var(--error, #9B1C1C); background-color: var(--surface-container, #FFFFFF); } .ds-icon-sm { width: 20px; height: 20px; flex-shrink: 0; } @media (hover: hover) and (pointer: fine) { .ds-entry-btn:hover { border-color: var(--primary, #14532D); } .ds-entry-btn-del:hover { border-color: var(--error-hover, #7F1515); } } .ds-entry-btn:active { transform: scale(0.97); } .ds-entry-btn:focus-visible { outline: 3px solid var(--focus-ring, #0A2E18); outline-offset: 2px; }"
+    },
+    {
+      "name": "Zero-Shift Live Preview & Lot Strip",
+      "kind": "custom",
+      "refersTo": "live-preview-box",
+      "description": "Fixed 50px single-line literal preview paired with a horizontal 48px selected lot chip and 50px tonal Add Lot control.",
+      "html": "<div class=\"ds-editor-preview-group\"><div class=\"ds-live-preview\"><span class=\"ds-preview-caption\">15/12/2026 LOTE A10-B20</span></div><div class=\"ds-lot-strip\"><div class=\"ds-lot-chip\"><span>A10</span><button type=\"button\" class=\"ds-lot-remove\" aria-label=\"Quitar lote A10\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg><span>Quitar</span></button></div></div><button type=\"button\" class=\"ds-add-lot-btn\"><svg class=\"ds-icon-md\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg><span>Agregar lote C02</span></button></div>",
+      "css": ".ds-editor-preview-group { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-live-preview { height: 50px; background-color: var(--primary-container, #CBE8D2); color: var(--on-primary-container, #0A2E18); border: 2px solid var(--primary, #14532D); border-radius: var(--radius-control, 12px); padding: 0 12px; display: flex; align-items: center; overflow-x: auto; } .ds-preview-caption { font-size: 20px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-lot-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; } .ds-lot-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 3px 4px 3px 12px; border-radius: var(--radius-control, 12px); background-color: var(--primary, #14532D); color: var(--on-primary, #FFFFFF); font-size: 20px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; } .ds-lot-remove { min-height: 48px; min-width: 48px; padding: 4px 8px; border-radius: var(--radius-tag, 8px); border: 1.5px solid var(--on-primary, #FFFFFF); background-color: transparent; color: var(--on-primary, #FFFFFF); font-family: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-lot-remove:active { transform: scale(0.95); } .ds-lot-remove:focus-visible { outline: 3px solid var(--on-primary, #FFFFFF); outline-offset: 2px; } .ds-add-lot-btn { width: 100%; min-height: 50px; padding: 6px 14px; border-radius: var(--radius-control, 12px); border: 2px solid var(--primary, #14532D); background-color: var(--primary-container, #CBE8D2); color: var(--on-primary-container, #0A2E18); font-family: inherit; font-size: 19px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-add-lot-btn:active { transform: scale(0.98); } .ds-add-lot-btn:focus-visible { outline: 3px solid var(--focus-ring, #0A2E18); outline-offset: 2px; } .ds-icon-sm { width: 20px; height: 20px; flex-shrink: 0; } .ds-icon-md { width: 24px; height: 24px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Material 3 Bottom Navigation Bar",
+      "kind": "nav",
+      "refersTo": "bottom-nav-pill-hours",
+      "description": "Persistent 60px-tall 3-tab M3 bottom bar with 60x34px active pill indicators and 16px bold Spanish labels.",
+      "html": "<nav class=\"ds-bottom-nav\" aria-label=\"Navegación trabajador\"><button type=\"button\" class=\"ds-nav-item\" aria-current=\"page\"><span class=\"ds-nav-pill ds-nav-pill-hours\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg></span><span class=\"ds-nav-label\">Horas</span></button><button type=\"button\" class=\"ds-nav-item\" aria-current=\"false\"><span class=\"ds-nav-pill\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"></line><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"></line><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"></line></svg></span><span class=\"ds-nav-label\">Días</span></button><button type=\"button\" class=\"ds-nav-item\" aria-current=\"false\"><span class=\"ds-nav-pill\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"></path><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"></path></svg></span><span class=\"ds-nav-label\">Alertas</span></button></nav>",
+      "css": ".ds-bottom-nav { background-color: var(--surface-container, #FFFFFF); border-top: 2px solid var(--outline-subtle, #B6C5B4); padding: 6px 8px; display: flex; justify-content: space-around; gap: 4px; font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-nav-item { flex: 1; min-height: 60px; border: 0; background: transparent; color: var(--on-surface-variant, #344736); padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: var(--radius-control, 12px); cursor: pointer; transition: transform 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-item[aria-current=\"page\"] { color: var(--on-surface, #111C12); } .ds-nav-pill { width: 60px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; transition: background-color 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-pill-hours { background-color: var(--primary-container, #CBE8D2); color: var(--on-primary-container, #0A2E18); } .ds-nav-icon { width: 24px; height: 24px; } .ds-nav-label { font-size: 16px; font-weight: 700; line-height: 1.3; } .ds-nav-item:active { transform: scale(0.95); } .ds-nav-item:focus-visible { outline: 3px solid var(--focus-ring, #0A2E18); outline-offset: 2px; }"
+    },
+    {
+      "name": "Undo Confirmation Snackbar",
+      "kind": "custom",
+      "refersTo": "snackbar",
+      "description": "High-contrast dark-inverted floating snackbar with 18px plain-Spanish feedback and a 48px mint Undo button.",
+      "html": "<div class=\"ds-snackbar\" role=\"status\"><span class=\"ds-snackbar-msg\">Guardado: 15/12/2026 LOTE A10-B20</span><button type=\"button\" class=\"ds-snackbar-btn\">Deshacer</button></div>",
+      "css": ".ds-snackbar { background-color: var(--snackbar-bg, #111C12); color: var(--snackbar-ink, #F6F8F4); border-radius: var(--radius-control, 12px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); font-family: var(--font-sans, \"Atkinson Hyperlegible Next\", system-ui, sans-serif); } .ds-snackbar-msg { font-size: 18px; font-weight: 700; line-height: 1.3; } .ds-snackbar-btn { border: 0; background: transparent; color: var(--snackbar-action, #6EE798); font-family: inherit; font-size: 18px; font-weight: 700; min-height: 48px; min-width: 48px; padding: 6px 10px; border-radius: var(--radius-tag, 8px); cursor: pointer; flex-shrink: 0; } .ds-snackbar-btn:focus-visible { outline: 3px solid var(--snackbar-action, #6EE798); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlight Field Ledger",
+    "overview": "DH Extras is a daylight-only (Claro solar) native Android Material Design 3 utility designed for agricultural field workers over 50 and a separate Superadmin console inside the same APK. Every screen is permanently authored at 130% senior legibility with crisp ink-on-surface contrast, generous touch targets, minimal Spanish copy, and literal DD/MM/YYYY LOTE A10-B20-C02 entries that stay immediately readable under direct sun without glasses or technical fluency.\n\nVisual stability and role clarity drive every layout choice. Three distinct Material 3 worlds prevent cross-ledger or cross-role confusion: agricultural deep green for Hours (Horas extras), warm harvest earth ochre for Days (Días extras), and deep administrative slate for the Superadmin console (Administrador), where worker accounts consistently identify people by Nombre y Apellido, Usuario, and Clave. Inside the guided lot editor, fixed-geometry regions keep the numeric keypad rock-steady with 0px vertical shift while typing digits, triggering validation, or editing an existing date. Confirmed visual rejections include dark mode, font-size toggles, alarming full-width offline banners, frequent-lot suggestion chips, dead future-month screens (Sig. is hidden on the current month), icon-only controls, uppercase eyebrow kickers, muted low-contrast gray ink, and ambient card shadows.",
+    "keyCharacteristics": [
+      "Daylight-only (Claro solar) high-contrast Material Design 3 across three distinct palettes: Agricultural Green (Hours), Harvest Earth Ochre (Days), and Deep Slate (Superadmin).",
+      "Permanent 130% senior typography in Atkinson Hyperlegible Next (400/500/700) with tabular-nums and slashed zeros so lot codes like D12-A02-B04 never blur together.",
+      "Calm top-right status badges only (✓ Respaldado, ! Sin internet, X Sin conexión) with authored SVG icons and zero alarming full-width offline banners.",
+      "Zero-shift fixed-geometry guided lot editor (A–Z without Ñ -> 01–99 numpad) where the 50px pinned preview, inline Editando tag, single-row lot strip, numpad, + Agregar lote, and Guardar stay visible without scrolling.",
+      "Strictly flat tonal surfaces reinforced by 1.5px–2px borders, >= 48px touch targets (54px–64px on primary and list actions), and fast 120ms–200ms Operate motion."
+    ],
+    "rules": [
+      {
+        "name": "The Three-World Chromatic Separation Rule",
+        "body": "Hours (Horas extras) live in agricultural deep green (#14532D on #F6F8F4), Days (Días extras) shift both accent and neutral ground to harvest earth ochre (#7C3F00 on #FAF7F2), and the Superadmin console inhabits deep administrative slate (#1B2A38 header, #1F3A52 primary on #F3F6F9). Semantic status pills and ledger-type badges retain their green, ochre, amber, and crimson coding across worlds so meaning stays consistent without bleeding console chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Daylight AAA & Calm Status Rule",
+        "body": "DH Extras ships strictly in daylight Claro solar with WCAG AAA primary contrast (>= 7:1), never offering dark mode or low-contrast gray ink. Connectivity and backup state appear exclusively in the top-right status badge (✓ Respaldado, ! Sin internet, X Sin conexión) combining color, authored SVG geometry, and plain Spanish—never as an alarming full-width offline banner.",
+        "section": "colors"
+      },
+      {
+        "name": "The Permanent 130% Senior Scale Rule",
+        "body": "Typography is natively authored at senior-first scale (18px body, 20px inputs, 22px literal ledger codes, 26px screen headlines, 34px login mark) with no in-app font-size switcher, while preserving clean reflow under Android OS accessibility scaling.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Dates, month headers, result counts, numpad keys, character slots, live preview strings, boss reports, and literal DD/MM/YYYY LOTE ... entries set tabular-nums in Atkinson Hyperlegible Next so figures align cleanly and 0/O, 1/I, and B/8 stay unmistakable under glare.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shift Fixed-Geometry Editor Rule",
+        "body": "Inside the guided lot editor, typing digits, triggering validation feedback, or editing an already-logged date must cause 0px vertical shift of the numeric keypad. The 50px single-line live preview stays pinned, existing dates use an inline Editando badge inside the Hoy row, added lots stay on a single horizontal strip, and validation alerts render below the keypad so the numpad, + Agregar lote, and Guardar remain visible simultaneously without scrolling.",
+        "section": "layout"
+      },
+      {
+        "name": "The Crisp Border Over Shadow Rule",
+        "body": "In-app cards, buttons, inputs, filter panels, sheets, dialogs, and navigation bars carry zero drop shadows. Depth is conveyed through stepped daylight tonal fills and 1.5px–2px borders; drop shadows belong strictly to floating system overlays (Undo snackbar and heads-up reminder notification).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do shift both accent and neutral surfaces across the three Material 3 worlds: Hours green (#14532D on #F6F8F4), Days ochre (#7C3F00 on #FAF7F2), and Superadmin deep slate (#1B2A38 / #1F3A52 on #F3F6F9).",
+      "Do communicate connectivity strictly through the calm top-right status badge (✓ Respaldado, ! Sin internet, X Sin conexión) using authored SVG icons and high-contrast semantic pills.",
+      "Do hide Sig. in place (visibility: hidden, disabled, non-focusable) on the current month for both workers and superadmins, revealing it only when reviewing past months.",
+      "Do preserve 0px vertical keypad shift inside the guided lot editor via the fixed 50px single-line live preview, inline Editando date tag, single-row horizontal lot strip, and below-keypad validation alerts.",
+      "Do identify workers by Nombre y Apellido alongside Usuario and Clave across worker creation, admin filters, pinned ownership strips, record badges, directory cards, account summaries, and boss reports.",
+      "Do maintain the permanent 130% senior typography scale in Atkinson Hyperlegible Next (>= 18px body/inputs, tabular-nums on all dates and lot codes), >= 48px touch targets, explicit Spanish labels on every SVG icon, and Deshacer snackbar recovery after mutations."
+    ],
+    "donts": [
+      "Don't add dark mode, theme selectors, or in-app font-scale toggles—DH Extras is strictly daylight Claro solar at permanent 130% legibility.",
+      "Don't display alarming full-width offline warning banners, dead future-month screens, or frequent-lot chip bars inside the editor.",
+      "Don't replace the guided A–Z (without Ñ) + 01–99 keypad lot builder with free-text QWERTY typing, or let validation alerts or multi-row chip wrapping push + Agregar lote or Guardar off-screen.",
+      "Don't render icon-only buttons, bare × glyph icons, Unicode emojis, uppercase eyebrow kickers, low-contrast gray ink, or drop shadows on cards, buttons, inputs, dialogs, or navigation bars.",
+      "Don't mix Hours and Days in one worker ledger, bleed agricultural green onto Superadmin console surfaces, or add hour-duration inputs or half-day toggles.",
+      "Don't expose English copy, Spanglish, HTTP error codes, or technical jargon (sync, token, login, null) in any user-facing label, badge, dialog, or snackbar."
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.gradle/
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+
+# Temporary verification and runtime artifacts
+.playwright-cli/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/config.local.json
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

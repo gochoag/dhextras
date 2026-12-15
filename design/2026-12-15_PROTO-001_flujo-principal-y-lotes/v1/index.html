@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F8F4" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1610" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DH Extras | Prototipo PROTO-001 v1</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='15' fill='%23FFFFFF'%3EDH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- External prototype traceability & review bar (outside simulated Android frame) -->
+    <aside class="review-panel" aria-label="Panel de revisión del prototipo">
+      <div class="review-top-strip">
+        <div class="review-header">
+          <h1 class="review-title">DH Extras (Android M3)</h1>
+          <div class="proto-meta-row" aria-label="Trazabilidad del prototipo">
+            <span class="meta-code">PROTO-001</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <time datetime="2026-12-15" class="meta-date">2026-12-15</time>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="meta-version">v1</span>
+          </div>
+          <p class="review-note">Datos de demostración editables.</p>
+        </div>
+
+        <button
+          type="button"
+          class="review-collapse-toggle"
+          id="reviewCollapseToggle"
+          aria-expanded="true"
+          aria-controls="reviewControlsBody"
+        >
+          <span id="reviewCollapseLabel">Controles</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="review-controls" id="reviewControlsBody">
+        <fieldset class="control-group">
+          <legend>Pantalla</legend>
+          <div class="segmented-row" role="group" aria-label="Vista inicial">
+            <button type="button" class="ctrl-btn" data-screen="app" aria-pressed="true">App activa</button>
+            <button type="button" class="ctrl-btn" data-screen="login" aria-pressed="false">Inicio de sesión</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Rol en la APK</legend>
+          <div class="segmented-row" role="group" aria-label="Rol de usuario">
+            <button type="button" class="ctrl-btn" data-role="worker" aria-pressed="true">Trabajador</button>
+            <button type="button" class="ctrl-btn" data-role="superadmin" aria-pressed="false">Superadmin</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Estado de datos y red</legend>
+          <div class="state-grid" role="group" aria-label="Estado de la pantalla">
+            <button type="button" class="ctrl-btn ctrl-btn-span-full" data-sim-state="ready" aria-pressed="true">Normal</button>
+            <button type="button" class="ctrl-btn" data-sim-state="empty" aria-pressed="false">Sin registros</button>
+            <button type="button" class="ctrl-btn" data-sim-state="loading" aria-pressed="false">Cargando</button>
+            <button type="button" class="ctrl-btn" data-sim-state="offline" aria-pressed="false">Sin internet</button>
+            <button type="button" class="ctrl-btn" data-sim-state="error" aria-pressed="false">Error</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Escala de texto Android</legend>
+          <div class="segmented-row" role="group" aria-label="Tamaño de letra del sistema">
+            <button type="button" class="ctrl-btn" data-font-scale="1" aria-pressed="true">Normal (100%)</button>
+            <button type="button" class="ctrl-btn" data-font-scale="1.3" aria-pressed="false">Grande (130%)</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Tema de pantalla</legend>
+          <div class="segmented-row" role="group" aria-label="Tema visual">
+            <button type="button" class="ctrl-btn" data-theme-pick="light" aria-pressed="true">Claro solar</button>
+            <button type="button" class="ctrl-btn" data-theme-pick="dark" aria-pressed="false">Oscuro noche</button>
+          </div>
+        </fieldset>
+
+        <div class="control-group">
+          <button type="button" class="ctrl-action-btn" id="triggerReminderPreviewBtn">
+            Simular recordatorio diario
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Simulated Android Phone Shell -->
+    <main class="phone-stage" aria-label="Simulador de aplicación móvil Android">
+      <div class="phone-frame" id="phoneFrame" data-section="hours" data-large-text="false">
+        <!-- Android Status Bar -->
+        <div class="android-status-bar" aria-hidden="true">
+          <span class="status-time">18:30</span>
+          <span class="status-demo-tag">DEMO</span>
+          <div class="status-icons">
+            <span class="status-net" id="androidNetIndicator">4G</span>
+            <span class="status-battery">84%</span>
+          </div>
+        </div>
+
+        <!-- Simulated Android Push Notification Overlay -->
+        <div class="android-notification" id="reminderNotification" role="alertdialog" aria-labelledby="notifTitle" aria-describedby="notifBody" hidden>
+          <div class="notif-header">
+            <span class="notif-app-name">DH Extras</span>
+            <span class="notif-time">Ahora</span>
+          </div>
+          <p class="notif-title" id="notifTitle">¿Hoy hiciste horas o día extra?</p>
+          <p class="notif-body" id="notifBody">Aún no hay registros de hoy (15/12/2026). Toca abajo para anotarlo rápido.</p>
+          <div class="notif-actions">
+            <button type="button" class="notif-btn notif-btn-primary" id="notifLogNowBtn">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Anotar ahora</span>
+            </button>
+            <button type="button" class="notif-btn notif-btn-secondary" id="notifDismissBtn">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span>Hoy no hice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LOGIN VIEW -->
+        <section class="app-screen login-screen" id="loginScreen" aria-label="Inicio de sesión" hidden>
+          <div class="login-inner">
+            <div class="brand-block">
+              <h2 class="login-heading">DH Extras</h2>
+              <p class="login-subtitle">Escribe el usuario y la clave que te entregó el administrador para guardar y respaldar tus registros.</p>
+            </div>
+
+            <form class="login-form" id="loginForm" novalidate>
+              <div class="field-block">
+                <label class="field-label" for="loginUsername">Usuario</label>
+                <input
+                  id="loginUsername"
+                  name="username"
+                  type="text"
+                  class="m3-input"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  enterkeyhint="next"
+                  placeholder="Ejemplo: trabajador.campo1"
+                  value="trabajador.campo1"
+                  required
+                />
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="loginPassword">Contraseña</label>
+                <div class="password-wrap">
+                  <input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    class="m3-input"
+                    autocomplete="current-password"
+                    enterkeyhint="done"
+                    placeholder="Escribe tu clave"
+                    value="campo2026"
+                    required
+                  />
+                  <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-pressed="false">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="togglePasswordLabel">Ver clave</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="form-error-box" id="loginErrorBox" role="alert" hidden></p>
+
+              <button type="submit" class="m3-btn m3-btn-primary m3-btn-lg" id="loginSubmitBtn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <polyline points="10 17 15 12 10 7"></polyline>
+                  <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                <span>Entrar</span>
+              </button>
+            </form>
+
+            <div class="login-help-box">
+              <p class="login-help-text">
+                <strong>¿Olvidaste tu clave o cambiaste de celular?</strong> Pide al administrador que te cambie la clave. Al entrar en otro celular recuperarás todos tus registros guardados.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTHENTICATED APP SHELL -->
+        <div class="app-shell" id="appShell">
+          <!-- Top App Bar -->
+          <header class="m3-top-bar" id="topAppBar">
+            <div class="top-bar-row">
+              <div class="top-bar-title-wrap">
+                <h2 class="top-bar-title" id="screenTitle">Horas extras</h2>
+              </div>
+              <div class="sync-pill" id="syncStatusPill" aria-live="polite">
+                <svg class="icon-sm" id="syncStatusIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="syncStatusText">Respaldado</span>
+              </div>
+            </div>
+
+            <!-- Month switcher (shown on Hours and Days tabs) -->
+            <div class="month-bar" id="monthBar">
+              <button type="button" class="month-nav-btn" id="prevMonthBtn" aria-label="Mes anterior">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Ant.</span>
+              </button>
+              <div class="month-current" id="monthLabel">Diciembre 2026</div>
+              <button type="button" class="month-nav-btn" id="nextMonthBtn" aria-label="Mes siguiente">
+                <span>Sig.</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Main Scrollable Viewport -->
+          <div class="app-content" id="appContent" tabindex="-1">
+            <!-- Offline Banner -->
+            <div class="status-banner status-banner-warning" id="offlineBanner" role="status" hidden>
+              <svg class="icon-md shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <div>
+                <strong>Sin internet.</strong> Puedes anotar con normalidad. Todo queda guardado en el teléfono y se respaldará solo cuando vuelva la señal.
+              </div>
+            </div>
+
+            <!-- TAB 1 & 2: HOURS / DAYS LEDGER -->
+            <section class="tab-panel" id="ledgerPanel" aria-label="Listado de registros">
+              <!-- Focal Primary Action -->
+              <div class="primary-action-area">
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-xl" id="openNewEntryBtn">
+                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span id="openNewEntryLabel">Anotar horas extras</span>
+                </button>
+              </div>
+
+              <!-- Summary + Boss Report Row -->
+              <div class="ledger-summary-bar" id="ledgerSummaryBar">
+                <p class="summary-count" id="summaryCountText">3 fechas anotadas en diciembre</p>
+                <button type="button" class="m3-btn m3-btn-tonal m3-btn-md" id="openReportBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Enviar al jefe</span>
+                </button>
+              </div>
+
+              <!-- Loading State -->
+              <div class="state-view" id="ledgerLoadingState" hidden aria-live="polite">
+                <p class="state-loading-label">Cargando tus registros...</p>
+                <div class="skeleton-list" aria-hidden="true">
+                  <div class="skeleton-row"></div>
+                  <div class="skeleton-row"></div>
+                  <div class="skeleton-row"></div>
+                </div>
+              </div>
+
+              <!-- Error State -->
+              <div class="state-view state-box state-box-error" id="ledgerErrorState" role="alert" hidden>
+                <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <h3 class="state-heading">No pudimos conectar con el respaldo</h3>
+                <p class="state-body">Revisa tu señal e intenta de nuevo. Los registros que ya guardaste en tu teléfono siguen seguros.</p>
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-md" id="retryLoadBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  <span>Intentar de nuevo</span>
+                </button>
+              </div>
+
+              <!-- Empty State -->
+              <div class="state-view state-box" id="ledgerEmptyState" hidden>
+                <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <h3 class="state-heading" id="emptyHeading">No hay horas extras en diciembre</h3>
+                <p class="state-body" id="emptyBody">Cuando hagas horas extras, toca el botón de arriba para elegir la fecha y los lotes.</p>
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-md" id="emptyActionBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span id="emptyActionLabel">Anotar horas extras</span>
+                </button>
+              </div>
+
+              <!-- Entries List -->
+              <ul class="entry-list" id="entryList" aria-label="Registros del mes"></ul>
+            </section>
+
+            <!-- TAB 3: REMINDERS & SETTINGS -->
+            <section class="tab-panel" id="alertsPanel" aria-label="Alertas y ajustes" hidden>
+              <div class="settings-section">
+                <h3 class="section-heading">Recordatorio para no olvidar</h3>
+                <p class="section-help">
+                  Te enviaremos un aviso sencillo en tu teléfono solo si ese día todavía no anotaste nada.
+                </p>
+
+                <div class="toggle-row">
+                  <div class="toggle-copy">
+                    <span class="toggle-title" id="reminderToggleTitle">Aviso diario</span>
+                    <span class="toggle-desc" id="reminderToggleDesc">Activado a las 7:00 PM</span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-labelledby="reminderToggleTitle"
+                    class="m3-switch"
+                    id="reminderSwitch"
+                  >
+                    <span class="m3-switch-track">
+                      <span class="m3-switch-thumb">
+                        <svg class="switch-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <svg class="switch-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="6" y1="12" x2="18" y2="12"></line>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="sr-only">Activar o desactivar aviso diario</span>
+                  </button>
+                </div>
+
+                <div class="hour-picker-block" id="hourPickerBlock">
+                  <p class="sub-label">¿A qué hora prefieres el aviso?</p>
+                  <div class="hour-grid" role="group" aria-label="Hora del recordatorio">
+                    <button type="button" class="choice-btn" data-reminder-hour="6:00 PM" aria-pressed="false">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <span>6:00 PM</span>
+                    </button>
+                    <button type="button" class="choice-btn" data-reminder-hour="7:00 PM" aria-pressed="true">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <span>7:00 PM</span>
+                    </button>
+                    <button type="button" class="choice-btn" data-reminder-hour="8:00 PM" aria-pressed="false">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <span>8:00 PM</span>
+                    </button>
+                    <button type="button" class="choice-btn" data-reminder-hour="9:00 PM" aria-pressed="false">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      <span>9:00 PM</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="m3-btn m3-btn-outlined m3-btn-md" id="testNotificationInAppBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                  <span>Ver ejemplo del aviso</span>
+                </button>
+              </div>
+
+              <hr class="section-divider" />
+
+              <div class="settings-section">
+                <h3 class="section-heading">Colores de la pantalla</h3>
+                <div class="theme-choice-stack" role="group" aria-label="Modo de color">
+                  <button type="button" class="choice-btn choice-btn-wide" id="inAppLightBtn" aria-pressed="true">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="23"></line>
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                      <line x1="1" y1="12" x2="3" y2="12"></line>
+                      <line x1="21" y1="12" x2="23" y2="12"></line>
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <span>Claro (recomendado bajo el sol)</span>
+                  </button>
+                  <button type="button" class="choice-btn choice-btn-wide" id="inAppDarkBtn" aria-pressed="false">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span>Oscuro (cómodo en la noche)</span>
+                  </button>
+                </div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <div class="settings-section">
+                <h3 class="section-heading">Tu cuenta y respaldo</h3>
+                <div class="account-summary">
+                  <p class="account-line">Usuario: <strong id="accountUsernameText">trabajador.campo1</strong></p>
+                  <p class="account-line">Estado: <strong id="accountBackupText">Guardado y respaldado</strong></p>
+                </div>
+                <button type="button" class="m3-btn m3-btn-danger-outlined m3-btn-md" id="logoutBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  <span>Cerrar sesión</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- TAB 4: SUPERADMIN MANAGEMENT (only visible for superadmin role) -->
+            <section class="tab-panel" id="adminPanel" aria-label="Gestión de trabajadores y correcciones" hidden>
+              <div class="admin-subtabs" role="tablist" aria-label="Secciones de gestión">
+                <button type="button" role="tab" class="subtab-btn" data-admin-view="users" aria-selected="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                  <span>Trabajadores</span>
+                </button>
+                <button type="button" role="tab" class="subtab-btn" data-admin-view="records" aria-selected="false">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                  <span>Corregir</span>
+                </button>
+              </div>
+
+              <!-- Subtab A: Worker accounts -->
+              <div id="adminUsersView">
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-lg" id="openCreateWorkerBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                  </svg>
+                  <span>Crear nuevo trabajador</span>
+                </button>
+
+                <ul class="worker-list" id="workerList" aria-label="Cuentas de trabajadores"></ul>
+              </div>
+
+              <!-- Subtab B: Fix worker entries -->
+              <div id="adminRecordsView" hidden>
+                <div class="field-block">
+                  <label class="field-label" for="adminWorkerSelect">Elegir trabajador</label>
+                  <select id="adminWorkerSelect" class="m3-input m3-select"></select>
+                </div>
+
+                <div class="admin-section-toggle" role="group" aria-label="Tipo de registro del trabajador">
+                  <button type="button" class="choice-btn" data-admin-entry-type="hours" aria-pressed="true">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Horas</span>
+                  </button>
+                  <button type="button" class="choice-btn" data-admin-entry-type="days" aria-pressed="false">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Días</span>
+                  </button>
+                </div>
+
+                <ul class="entry-list" id="adminEntryList" aria-label="Registros del trabajador elegido"></ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Material Design 3 Bottom Navigation Bar -->
+          <nav class="m3-bottom-nav" id="bottomNav" aria-label="Navegación principal">
+            <button type="button" class="nav-item" data-tab="hours" aria-current="page">
+              <span class="nav-pill">
+                <svg class="icon-md nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <span class="nav-label">Horas</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="days" aria-current="false">
+              <span class="nav-pill">
+                <svg class="icon-md nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <span class="nav-label">Días</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="alerts" aria-current="false">
+              <span class="nav-pill">
+                <svg class="icon-md nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Alertas</span>
+            </button>
+
+            <button type="button" class="nav-item" data-tab="admin" id="adminNavItem" aria-current="false" hidden>
+              <span class="nav-pill">
+                <svg class="icon-md nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Gestión</span>
+            </button>
+          </nav>
+
+          <!-- ENTRY EDITOR FULL-HEIGHT SHEET (Guided Date + Progressive Lot Builder) -->
+          <div class="sheet-overlay" id="entryEditorSheet" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
+            <div class="sheet-surface">
+              <div class="sheet-header">
+                <button type="button" class="sheet-back-btn" id="closeEditorBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span>Volver</span>
+                </button>
+                <h3 class="sheet-title" id="editorTitle">Anotar horas extras</h3>
+              </div>
+
+              <!-- Pinned Live Literal Preview (always visible while choosing letters or numbers) -->
+              <div class="live-preview-dock">
+                <div class="live-preview-box" id="livePreviewBox" aria-live="polite">
+                  <div class="preview-top-row">
+                    <span class="preview-caption">Así quedará guardado:</span>
+                    <span class="preview-draft-tag" id="previewDraftTag" hidden>Armando: _</span>
+                  </div>
+                  <div class="preview-output" id="livePreviewOutput">15/12/2026 LOTE (elige un lote)</div>
+                </div>
+              </div>
+
+              <div class="sheet-scroll" id="editorScrollArea">
+                <!-- Existing date duplicate-prevention notice -->
+                <div class="existing-date-notice" id="existingDateNotice" role="status" hidden>
+                  Ya tienes un registro en esta fecha. Aquí puedes agregar o quitar lotes sin crear duplicados.
+                </div>
+
+                <!-- Step 1: Date -->
+                <div class="editor-step">
+                  <h4 class="step-heading">1. Elige la fecha</h4>
+                  <div class="date-quick-row" role="group" aria-label="Accesos rápidos de fecha">
+                    <button type="button" class="choice-btn date-choice-btn" id="dateTodayBtn" aria-pressed="true">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                      <span>Hoy (15/12)</span>
+                    </button>
+                    <button type="button" class="choice-btn date-choice-btn" id="dateYesterdayBtn" aria-pressed="false">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                      <span>Ayer (14/12)</span>
+                    </button>
+                    <button type="button" class="choice-btn date-choice-btn" id="dateOtherBtn" aria-pressed="false">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                      <span>Otra fecha</span>
+                    </button>
+                  </div>
+                  <div class="custom-date-wrap" id="customDateWrap" hidden>
+                    <label class="sub-label" for="customDateInput">Selecciona el día en el calendario:</label>
+                    <input type="date" id="customDateInput" class="m3-input" value="2026-12-15" />
+                  </div>
+                </div>
+
+                <!-- Step 2: Selected Lots -->
+                <div class="editor-step">
+                  <h4 class="step-heading">2. Lotes en este registro</h4>
+                  <div class="selected-lots-area" id="selectedLotsArea" aria-live="polite"></div>
+                </div>
+
+                <!-- Step 3: Frequent / Recent Lots (1-tap) -->
+                <div class="editor-step">
+                  <h4 class="step-heading">Lotes que usas seguido (toca para agregar)</h4>
+                  <div class="frequent-lots-row" id="frequentLotsRow"></div>
+                </div>
+
+                <!-- Step 4: Progressive Guided Lot Builder (Letter collapses once chosen so full numpad fits cleanly) -->
+                <div class="editor-step" id="lotBuilderSection">
+                  <h4 class="step-heading">Agregar otro lote (letra y número 01 al 99)</h4>
+
+                  <p class="form-error-box" id="lotBuilderFeedback" role="alert" hidden></p>
+
+                  <!-- Substep A: Pick Letter (A-Z, without Ñ) -->
+                  <div class="builder-substep" id="letterPickerStep">
+                    <p class="sub-label">Paso A: Toca la letra (A a Z, sin Ñ)</p>
+                    <div class="letter-grid" id="letterGrid" role="group" aria-label="Letras del lote"></div>
+                  </div>
+
+                  <!-- Substep B: Chosen Letter Banner + Full 01-99 Numpad -->
+                  <div class="builder-substep" id="numpadStep" hidden>
+                    <div class="chosen-letter-bar">
+                      <div class="chosen-letter-summary">
+                        <span class="chosen-letter-label">Letra elegida:</span>
+                        <span class="slot-char" id="slotLetter">_</span>
+                        <span class="slot-char" id="slotDigitOne">_</span>
+                        <span class="slot-char" id="slotDigitTwo">_</span>
+                      </div>
+                      <button type="button" class="change-letter-btn" id="changeLetterBtn">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="1 4 1 10 7 10"></polyline>
+                          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        <span>Cambiar letra</span>
+                      </button>
+                    </div>
+
+                    <p class="sub-label" id="numpadInstruction">Paso B: Toca 1 o 2 números (del 01 al 99)</p>
+                    <div class="numpad-grid" id="numpadGrid" role="group" aria-label="Teclado numérico del lote">
+                      <button type="button" class="numpad-key" data-digit="1">1</button>
+                      <button type="button" class="numpad-key" data-digit="2">2</button>
+                      <button type="button" class="numpad-key" data-digit="3">3</button>
+                      <button type="button" class="numpad-key" data-digit="4">4</button>
+                      <button type="button" class="numpad-key" data-digit="5">5</button>
+                      <button type="button" class="numpad-key" data-digit="6">6</button>
+                      <button type="button" class="numpad-key" data-digit="7">7</button>
+                      <button type="button" class="numpad-key" data-digit="8">8</button>
+                      <button type="button" class="numpad-key" data-digit="9">9</button>
+                      <button type="button" class="numpad-key numpad-key-muted" id="numpadBackspaceBtn">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                          <line x1="18" y1="9" x2="12" y2="15"></line>
+                          <line x1="12" y1="9" x2="18" y2="15"></line>
+                        </svg>
+                        <span>Borrar</span>
+                      </button>
+                      <button type="button" class="numpad-key" data-digit="0">0</button>
+                      <button type="button" class="numpad-key numpad-key-add" id="numpadAddLotBtn" disabled>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span id="numpadAddLotLabel">Agregar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sheet-footer">
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-xl" id="saveEntryBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span id="saveEntryBtnLabel">Guardar horas extras</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOSS REPORT SHEET -->
+          <div class="sheet-overlay" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="reportSheetTitle" hidden>
+            <div class="sheet-surface sheet-surface-compact">
+              <div class="sheet-header">
+                <button type="button" class="sheet-back-btn" id="closeReportBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span>Volver</span>
+                </button>
+                <h3 class="sheet-title" id="reportSheetTitle">Mensaje para el jefe</h3>
+              </div>
+
+              <div class="sheet-scroll">
+                <p class="section-help">
+                  Formato propuesto para enviar al jefe (pendiente de tu confirmación). Puedes copiarlo o enviarlo por WhatsApp.
+                </p>
+                <pre class="report-preview-text" id="reportPreviewText"></pre>
+              </div>
+
+              <div class="sheet-footer sheet-footer-stack">
+                <button type="button" class="m3-btn m3-btn-primary m3-btn-lg" id="shareWhatsappBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Enviar por WhatsApp</span>
+                </button>
+                <button type="button" class="m3-btn m3-btn-outlined m3-btn-md" id="copyReportBtn">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copiar texto</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUPERADMIN MODAL (Create Worker / Change Password) -->
+          <div class="dialog-overlay" id="adminDialog" role="dialog" aria-modal="true" aria-labelledby="adminDialogTitle" hidden>
+            <div class="dialog-card">
+              <h3 class="dialog-title" id="adminDialogTitle">Crear nuevo trabajador</h3>
+              <form id="adminDialogForm" novalidate>
+                <div class="field-block" id="adminUsernameField">
+                  <label class="field-label" for="adminWorkerUsername">Usuario</label>
+                  <input id="adminWorkerUsername" type="text" class="m3-input" autocapitalize="none" autocorrect="off" placeholder="Ejemplo: trabajador.campo3" />
+                </div>
+                <div class="field-block">
+                  <label class="field-label" for="adminWorkerPassword" id="adminPasswordLabel">Clave nueva</label>
+                  <input id="adminWorkerPassword" type="text" class="m3-input" autocapitalize="none" autocorrect="off" placeholder="Mínimo 6 caracteres" />
+                </div>
+                <p class="form-error-box" id="adminDialogError" role="alert" hidden></p>
+                <div class="dialog-actions">
+                  <button type="button" class="m3-btn m3-btn-outlined m3-btn-md" id="cancelAdminDialogBtn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <span>Cancelar</span>
+                  </button>
+                  <button type="submit" class="m3-btn m3-btn-primary m3-btn-md" id="confirmAdminDialogBtn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Guardar</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- CONFIRMATION DIALOG (Delete / Logout) -->
+          <div class="dialog-overlay" id="confirmDialog" role="dialog" aria-modal="true" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogBody" hidden>
+            <div class="dialog-card">
+              <h3 class="dialog-title" id="confirmDialogTitle">¿Borrar este registro?</h3>
+              <p class="dialog-body" id="confirmDialogBody"></p>
+              <div class="dialog-actions">
+                <button type="button" class="m3-btn m3-btn-outlined m3-btn-md" id="confirmCancelBtn">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Cancelar</span>
+                </button>
+                <button type="button" class="m3-btn m3-btn-danger m3-btn-md" id="confirmAcceptBtn">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                  <span id="confirmAcceptLabel">Sí, borrar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Material Design 3 Snackbar with Undo -->
+          <div class="m3-snackbar" id="appSnackbar" role="status" aria-live="polite" hidden>
+            <span class="snackbar-message" id="snackbarMessage"></span>
+            <button type="button" class="snackbar-action" id="snackbarActionBtn" hidden>Deshacer</button>
+          </div>
+        </div>
+
+        <!-- Android Gesture Bar -->
+        <div class="android-gesture-bar" aria-hidden="true">
+          <span class="gesture-pill"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
