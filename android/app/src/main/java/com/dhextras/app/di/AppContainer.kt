@@ -10,8 +10,8 @@ import com.dhextras.app.core.data.local.SharedPrefsReminderSettingsStore
 import com.dhextras.app.core.data.network.AndroidConnectivityMonitor
 import com.dhextras.app.core.data.network.ApiClient
 import com.dhextras.app.core.data.network.ConnectivityMonitor
+import com.dhextras.app.core.data.reminder.AlarmManagerReminderScheduler
 import com.dhextras.app.core.data.reminder.ReminderScheduler
-import com.dhextras.app.core.data.reminder.WorkManagerReminderScheduler
 import com.dhextras.app.core.data.security.EncryptedSessionStore
 import com.dhextras.app.core.data.security.SessionStore
 import com.dhextras.app.core.data.sync.SyncScheduler
@@ -47,7 +47,7 @@ class AppContainer(context: Context) {
     val sessionStore: SessionStore = EncryptedSessionStore(appContext)
     val connectivityMonitor: ConnectivityMonitor = AndroidConnectivityMonitor(appContext)
     val reminderSettingsStore: ReminderSettingsStore = SharedPrefsReminderSettingsStore(appContext)
-    val reminderScheduler: ReminderScheduler = WorkManagerReminderScheduler(appContext)
+    val reminderScheduler: ReminderScheduler = AlarmManagerReminderScheduler(appContext)
     val syncScheduler: SyncScheduler = WorkManagerSyncScheduler(appContext)
 
     private val _sessionInvalidationEvents = MutableSharedFlow<AppError>(extraBufferCapacity = 1)
