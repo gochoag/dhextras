@@ -43,7 +43,85 @@ describe("PostgreSQL 17 migrations and database-level constraints", () => {
     expect(appliedAgain).toEqual([]);
 
     const rows = await db.query<{ version: string }>("SELECT version FROM schema_migrations");
-    expect(rows.rows.map((r) => r.version)).toContain("001_initial_schema.sql");
+    const versions = rows.rows.map((r) => r.version);
+    expect(versions).toContain("001_initial_schema.sql");
+    expect(versions).toContain("002_lot_code_no_leading_zero.sql");
+  });
+
+  test("migration 002 normalizes legacy zero-padded lots, deduplicates collisions preserving order, and is idempotent", async () => {
+    const userRes = await db.query<{ id: string }>(
+      "INSERT INTO users (full_name, username, password_hash, role) VALUES ($1, $2, $3, 'worker') RETURNING id",
+      ["Legacy Worker", "legacy.w", validHash],
+    );
+    const userId = userRes.rows[0]!.id;
+
+    const sql001 = await Bun.file(`${getMigrationsDir()}/001_initial_schema.sql`).text();
+    const sql002 = await Bun.file(`${getMigrationsDir()}/002_lot_code_no_leading_zero.sql`).text();
+
+    try {
+      // Simulate state right before migration 002: restore v1 validator and insert legacy rows
+      await db.query(sql001);
+      await db.query(
+        "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-10', ARRAY['A02', 'B10', 'C05'])",
+        [userId],
+      );
+
+      // Simulate transitional state where both A05 and A5 coexist in the same row (both orders)
+      await db.query(
+        `CREATE OR REPLACE FUNCTION is_valid_lot_array(codes TEXT[]) RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+           SELECT codes IS NOT NULL AND cardinality(codes) BETWEEN 1 AND 30
+             AND NOT EXISTS (SELECT 1 FROM unnest(codes) AS lot_code WHERE lot_code IS NULL OR lot_code !~ '^[A-Z](0?[1-9]|[1-9][0-9])$')
+             AND (SELECT count(DISTINCT lot_code) FROM unnest(codes) AS lot_code) = cardinality(codes);
+         $$`,
+      );
+      await db.query(
+        "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-11', ARRAY['A05', 'B10', 'A5'])",
+        [userId],
+      );
+      await db.query(
+        "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-12', ARRAY['A5', 'B10', 'A05'])",
+        [userId],
+      );
+
+      await db.query(sql002);
+
+      const rows = await db.query<{ work_date: string; lots: string[]; updated_at: Date }>(
+        "SELECT to_char(work_date, 'YYYY-MM-DD') AS work_date, lots, updated_at FROM work_entries WHERE user_id = $1 ORDER BY work_date ASC",
+        [userId],
+      );
+      expect(rows.rows.map((r) => [r.work_date, r.lots])).toEqual([
+        ["2026-12-10", ["A2", "B10", "C5"]],
+        ["2026-12-11", ["A5", "B10"]],
+        ["2026-12-12", ["A5", "B10"]],
+      ]);
+
+      const firstUpdatedAt = rows.rows.map((r) => r.updated_at.toISOString());
+
+      // Direct SQL re-run idempotency: neither lots nor updated_at change on already-normalized rows
+      await db.query(sql002);
+      const afterRerun = await db.query<{ lots: string[]; updated_at: Date }>(
+        "SELECT lots, updated_at FROM work_entries WHERE user_id = $1 ORDER BY work_date ASC",
+        [userId],
+      );
+      expect(afterRerun.rows.map((r) => r.lots)).toEqual([
+        ["A2", "B10", "C5"],
+        ["A5", "B10"],
+        ["A5", "B10"],
+      ]);
+      expect(afterRerun.rows.map((r) => r.updated_at.toISOString())).toEqual(firstUpdatedAt);
+
+      // Post-migration 002 strictly rejects legacy zero-padded inserts
+      await expectPgError(
+        db.query(
+          "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'days', '2026-12-10', ARRAY['A02'])",
+          [userId],
+        ),
+        "23514",
+        "work_entries_lots_check",
+      );
+    } finally {
+      await db.query(sql002);
+    }
   });
 
   test("users table enforces exact check and unique constraints at DB level", async () => {
@@ -92,14 +170,17 @@ describe("PostgreSQL 17 migrations and database-level constraints", () => {
     const userId = userRes.rows[0]!.id;
 
     // Invalid lot arrays rejected by work_entries_lots_check (23514)
-    const thirtyOneLots = Array.from({ length: 31 }, (_, i) => `A${String(i + 1).padStart(2, "0")}`);
+    const thirtyOneLots = Array.from({ length: 31 }, (_, i) => `A${i + 1}`);
     for (const badLots of [
+      ["A0"],
       ["A00"],
-      ["Ñ01"],
+      ["A01"],
+      ["A05"],
+      ["\u00D11"],
       ["A10", "A10"],
       [],
       ["a10"],
-      ["A1"],
+      ["A100"],
       thirtyOneLots,
     ]) {
       await expectPgError(
@@ -132,21 +213,21 @@ describe("PostgreSQL 17 migrations and database-level constraints", () => {
       "work_entries_entry_type_check",
     );
 
-    // Exactly 30 unique lots accepted
-    const thirtyLots = Array.from({ length: 30 }, (_, i) => `A${String(i + 1).padStart(2, "0")}`);
+    // Exactly 30 unique lots accepted (including single-digit codes A1..A9)
+    const thirtyLots = Array.from({ length: 30 }, (_, i) => `A${i + 1}`);
     await db.query(
       "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-15', $2::text[])",
       [userId, thirtyLots],
     );
     await db.query(
-      "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'days', '2026-12-15', ARRAY['C02'])",
+      "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'days', '2026-12-15', ARRAY['C2'])",
       [userId],
     );
 
     // Duplicate (user_id, entry_type, work_date) rejected with 23505 uq_work_entries_user_type_date
     await expectPgError(
       db.query(
-        "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-15', ARRAY['D04'])",
+        "INSERT INTO work_entries (user_id, entry_type, work_date, lots) VALUES ($1, 'hours', '2026-12-15', ARRAY['D4'])",
         [userId],
       ),
       "23505",
@@ -190,7 +271,7 @@ describe("PostgreSQL 17 migrations and database-level constraints", () => {
     );
     await db.query(
       `INSERT INTO work_entries (user_id, entry_type, work_date, lots)
-       VALUES ($1, 'hours', '2026-12-10', ARRAY['B04'])`,
+       VALUES ($1, 'hours', '2026-12-10', ARRAY['B4'])`,
       [userId],
     );
 

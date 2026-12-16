@@ -1,6 +1,6 @@
 import { AppError } from "../../../shared/domain/errors";
 
-const LOT_CODE_REGEX = /^[A-Z](0[1-9]|[1-9][0-9])$/;
+const LOT_CODE_REGEX = /^[A-Z][1-9][0-9]?$/;
 const MAX_LOTS_PER_ENTRY = 30;
 
 export function parseLotCode(raw: string): string {
@@ -9,7 +9,7 @@ export function parseLotCode(raw: string): string {
     throw new AppError(
       "INVALID_LOT_CODE",
       400,
-      `Invalid lot code "${raw}": expected [A-Z] without N-tilde followed by 01 to 99`,
+      `Invalid lot code "${raw}": expected [A-Z] without N-tilde followed by 1 to 99 without leading zero`,
       { invalidLot: raw },
     );
   }
@@ -46,5 +46,5 @@ export function parseLotList(rawLots: readonly string[]): string[] {
 export function formatEntryLiteral(isoDate: string, lots: readonly string[]): string {
   const [year, month, day] = isoDate.split("-");
   const formattedDate = year && month && day ? `${day}/${month}/${year}` : isoDate;
-  return `${formattedDate} LOTE ${lots.join("-")}`;
+  return `${formattedDate} LOTE ${lots.join(" y ")}`;
 }

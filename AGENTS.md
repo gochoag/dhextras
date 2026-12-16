@@ -14,14 +14,15 @@ Este documento define las normas obligatorias para cualquier agente de IA y cola
 
 ---
 
-## 2. Verificación Previa del Entorno (Docker WSL y ADB WiFi)
+## 2. Verificación Previa del Entorno (Docker WSL, ADB WiFi y Backend Local)
 
-Antes de iniciar trabajo que dependa de infraestructura local o del teléfono físico, el agente debe verificar el estado de:
+Antes de iniciar trabajo que dependa de infraestructura local, del backend local o del teléfono físico, el agente debe verificar el estado de:
 
 1. **Docker en WSL** (`docker info` / `wsl -e sh -c 'docker info'`).
 2. **ADB WiFi** (`adb devices`).
+3. **Backend local** (`http://127.0.0.1:<DEV_API_PORT>/health`).
 
-Si Docker está apagado o el celular no aparece conectado por ADB, el agente debe **informar inmediatamente al usuario antes de empezar** para que lo encienda o reconecte.
+Si Docker está apagado, el celular no aparece conectado por ADB o el backend local no está encendido, el agente debe **informar inmediatamente al usuario para que lo encienda o reconecte**. **Prohibido que el agente levante su propia instancia del servidor backend en paralelo** (evita conflictos de puertos y servidores duplicados entre el usuario y el agente).
 
 ---
 
@@ -52,7 +53,7 @@ Principios obligatorios en todo diseño e implementación:
 Ninguna pantalla ni flujo puede pasar al código Android sin aprobación previa del usuario sobre su prototipo.
 
 ### 5.1 Trazabilidad obligatoria
-- Todos los prototipos viven en `design/` y se registran en `design/INDEX.md`.
+- Todos los prototipos viven localmente en `design/` (**ignorado por Git en `.gitignore`; nunca se sube a GitHub**) y se registran en `design/INDEX.md`.
 - Cada prototipo tiene un **ID único** (`PROTO-001`, `PROTO-002`, ...), **fecha** (`YYYY-MM-DD`) y **versión** (`v1`, `v2`, ...).
 - Convención de carpeta: `design/YYYY-MM-DD_PROTO-XXX_<slug>/v1/`, `v2/`, etc.
 - Cada prototipo debe mostrar de forma discreta (fuera del marco móvil simulado) su `ID`, `Fecha` y `Versión` para poder referenciar cualquier versión anterior sin ambigüedad.
@@ -164,3 +165,14 @@ El archivo `deploy/deploy-produccion/compose.yml` debe pasar `vps-check` sin err
 
 - **Preguntar antes que suponer:** cuando una regla de negocio, flujo de usuario, formato de datos o decisión técnica no esté definida explícitamente, el agente debe preguntar al usuario ofreciendo opciones claras y una recomendación fundamentada.
 - **Validar antes de entregar:** antes de reportar una tarea como completada, ejecutar pruebas, compilaciones, verificadores (`vps-check`, linters) y revisión del jurado neutral, reportando resultados reales y verificados.
+
+---
+
+## 12. Memoria y Continuidad entre Sesiones
+
+Para retomar trabajo en sesiones nuevas sin perder contexto:
+
+1. **Al iniciar cualquier sesión nueva**, leer en orden:
+   - `STATUS.md` (estado compartido del proyecto en Git: hitos completados, rama actual, pendientes y decisiones abiertas; **cero secretos, cero contraseñas y cero IPs privadas**).
+   - `.local/MEMORY.md` si existe en el equipo (memoria local **ignorada por Git** con puertos locales, IP LAN de pruebas, dispositivo físico conectado y credenciales locales de desarrollo).
+2. **Al cerrar un hito o cambio relevante**, actualizar `STATUS.md` (solo información segura para Git) y `.local/MEMORY.md` (solo datos propios del equipo local). Nunca copiar credenciales ni datos de `.local/MEMORY.md` hacia archivos versionados.

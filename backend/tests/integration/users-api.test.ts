@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { bootstrapSuperadmin } from "../../src/cli/bootstrap-superadmin";
+import { createSuperadmin } from "../../src/cli/create-superadmin";
 import type { Database } from "../../src/shared/infrastructure/db/pool";
 import type { AppInstance } from "../../src/shared/infrastructure/http/app";
 import {
@@ -27,7 +27,7 @@ describe("Admin Users API integration (worker provisioning, pagination, wildcard
     clock = new FakeClock("2026-12-15T18:30:00-05:00");
     app = createTestApp(db, clock);
 
-    const admin = await bootstrapSuperadmin(db, {
+    const admin = await createSuperadmin(db, {
       fullName: "Alex Admin",
       username: "admin.field",
       password: "AdminPassword123!",
@@ -165,7 +165,7 @@ describe("Admin Users API integration (worker provisioning, pagination, wildcard
     // Log 2 hours dates and 1 days date for worker1
     for (const payload of [
       { targetUserId: worker1Id, entryType: "hours", workDate: "2026-12-14", lots: ["A10", "B20"] },
-      { targetUserId: worker1Id, entryType: "hours", workDate: "2026-11-20", lots: ["C02"] },
+      { targetUserId: worker1Id, entryType: "hours", workDate: "2026-11-20", lots: ["C2"] },
       { targetUserId: worker1Id, entryType: "days", workDate: "2026-12-13", lots: ["D12"] },
     ]) {
       const r = await app.fetch(

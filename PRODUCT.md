@@ -17,11 +17,11 @@ Native Android APK (Kotlin + Jetpack Compose + Material Design 3 + Room offline-
 
 ## Product Purpose
 
-Provide a dead-simple, offline-first Android app for workers to record overtime hours ("Horas extras") and extra work days ("Días extras") in two strictly separate sections using the literal format `DD/MM/YYYY LOTE A10-B20-C02`, backed up automatically to PostgreSQL so a lost or stolen phone never erases a worker's records.
+Provide a dead-simple, offline-first Android app for workers to record overtime hours ("Horas extras") and extra work days ("Días extras") in two strictly separate sections using the literal format `DD/MM/YYYY LOTE A10 y B20 y C2`, backed up automatically to PostgreSQL so a lost or stolen phone never erases a worker's records.
 
 ## Positioning
 
-Unlike generic time-trackers that force numeric hour durations, email logins, and small text forms, DH Extras matches the worker's exact field notation (date plus one or more `[A-Z][01-99]` lot codes without `Ñ`), separates Horas and Días cleanly, and replaces free-text hyphen typing with a direct guided lot builder (`A–Z` without `Ñ` + numeric keypad `01–99`).
+Unlike generic time-trackers that force numeric hour durations, email logins, and small text forms, DH Extras matches the worker's exact field notation (date plus one or more `[A-Z][1-99]` lot codes without `Ñ` or leading zeros, joined by `y`), separates Horas and Días cleanly, and replaces free-text typing with a direct guided lot builder (`A–Z` without `Ñ` + numeric keypad `1–99`).
 
 ## Operating Context
 
@@ -35,13 +35,13 @@ Unlike generic time-trackers that force numeric hour durations, email logins, an
 - **Month navigation rules:**
   - **Current month:** Workers can add, edit, delete entries (up to today) and send reports to their boss. Neither workers nor superadmins see a `Sig.` (next month) button on the current month, preventing navigation into future months altogether.
   - **Past months:** Read-only archive for workers (can review entries, send reports to their boss, and use `Sig.` to return toward the current month; cannot add/edit/delete). Only the superadmin can add or correct forgotten entries in past months.
-- **Lot code format:** Single uppercase letter `A` to `Z` (excluding `Ñ`) plus two digits `01` to `99` (`^[A-Z](0[1-9]|[1-9][0-9])$`). One or more lots per entry, formatted as `DD/MM/YYYY LOTE A10-B20-C02`.
+- **Lot code format:** Single uppercase letter `A` to `Z` (excluding `Ñ`) plus natural number `1` to `99` without leading zeros (`^[A-Z][1-9][0-9]?$`, e.g. `A4`, `A5`, `A10`, `B20`). One or more lots per entry, formatted as `DD/MM/YYYY LOTE A10 y B20 y C2`.
 - **Auth & roles:** Username + password login (no email, no self-signup), with each worker storing `full_name` (`Nombre y Apellido`), `username`, and `password` hash. Strict `user_id` isolation for workers; superadmin has a visually distinct management interface inside the same APK (separate navigation, multi-filter ledger by worker/month/section/lot, explicit worker ownership banner on every record and editor, worker creation with `Nombre y Apellido` + `Usuario` + `Clave`, password reset, and past-month corrections).
 - **Offline & status feedback:** Calm top-right status pill only (`✓ Respaldado`, `! Sin internet`, `X Sin conexión`) with no alarming full-width offline banner; entries save locally and back up automatically.
 - **Theme & typography:** Daylight high-contrast light mode only (`Claro solar`), permanently set to the large senior-friendly scale (`130%`), with minimal, distraction-free copy.
 - **Platform scope:** Android APK only; no production web app.
 - **Language separation:** 100% English for internal code/DB/API/tests; 100% natural Spanish for all user-facing UI, with zero mixing.
-- **Boss-report format (confirmed):** Plain-text summary sent via Android Share (WhatsApp) or copy-to-clipboard: uppercase section + month header (`HORAS EXTRAS - DICIEMBRE 2026` / `DÍAS EXTRAS - DICIEMBRE 2026`), `Trabajador: <Nombre y Apellido>`, chronological `DD/MM/YYYY LOTE ...` lines, and `Total: <N> fecha(s)`.
+- **Boss-report format (confirmed in PROTO-001 v4):** High-contrast ruled notebook-style PNG image shared directly to WhatsApp (single primary action `Enviar por WhatsApp`, no copy-text button). Centered uppercase worker name (`full_name`), centered section + month (`HORAS EXTRAS - DICIEMBRE 2026` / `DÍAS EXTRAS - DICIEMBRE 2026`), dynamic-height 2-column table (`FECHA` with `DD/MM/AAAA` subtitle | `LOTE` with `y`-joined codes), and footer row `Total: <N>`.
 - **Undecided items:** Final app icon/logo (plain text name **DH Extras** used as placeholder until decided) and production API domain on Tecnomovil VPS (suggested port pair `[8141, 8142]` after `beront`).
 
 ## Brand Commitments

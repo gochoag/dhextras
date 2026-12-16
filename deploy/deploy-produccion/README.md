@@ -22,15 +22,10 @@
 
 ## Operación en el VPS (aprovisionamiento del Superadmin por CLI)
 
-No existe registro público de cuentas. Para crear (o rotar la clave de) la cuenta `superadmin` inicial dentro del contenedor activo (`vps-status` muestra el color activo `azul` o `verde`):
+No existe registro público de cuentas. Para crear (o rotar la clave de) la cuenta `superadmin` inicial de forma interactiva dentro del contenedor activo (`vps-status` muestra el color activo `azul` o `verde`):
 
 ```bash
-docker exec -it \
-  -e SUPERADMIN_FULL_NAME="Nombre Apellido" \
-  -e SUPERADMIN_USERNAME="admin.campo" \
-  -e SUPERADMIN_PASSWORD="CLAVE_SEGURA_AQUI" \
-  dhextras-<color>-app-1 \
-  bun run src/cli/bootstrap-superadmin.ts
+docker exec -it dhextras-<color>-app-1 bun run create-superadmin
 ```
 
 ## Pendiente antes del primer PR a `infra-vps-tecnomovil`

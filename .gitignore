@@ -1,7 +1,8 @@
-# Local environment secrets
+# Local environment secrets and private machine memory
 .env
 .env.*
 !.env.example
+.local/
 
 # Dependencies and build outputs
 node_modules/
@@ -14,12 +15,10 @@ build/
 *.jks
 local.properties
 
-# Temporary verification and runtime artifacts
+# Temporary verification, local prototypes, and runtime artifacts
+design/
 .playwright-cli/
-.impeccable/review/
-.impeccable/questions/
-.impeccable/mocks/
-.impeccable/config.local.json
+.impeccable/
 
 # OS / Editor noise
 .DS_Store

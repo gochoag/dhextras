@@ -1,6 +1,8 @@
-# Local development environment matching production runtime (PostgreSQL 17 + hardened app container).
-# Run database only: docker compose -f deploy/deploy-dev/compose.yml up -d db
-# Run full stack:    docker compose -f deploy/deploy-dev/compose.yml up --build
+# Local Docker portability check matching the production Dockerfile image.
+# Uses your local Windows PostgreSQL on 127.0.0.1:5432 via WSL mirrored host networking (no duplicate DB container).
+# Run from WSL:
+#   cd deploy/deploy-dev
+#   docker compose up --build
 name: dhextras-dev
 
 services:
@@ -8,30 +10,9 @@ services:
     build:
       context: ../..
       dockerfile: backend/Dockerfile
+    image: dhextras-api:dev
     user: "10001:10001"
     read_only: true
     tmpfs: [/tmp]
     env_file: .env
-    ports:
-      - "127.0.0.1:8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
-
-  db:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: dhextras_dev
-      POSTGRES_USER: dhextras_dev
-      POSTGRES_PASSWORD: dhextras_dev_password
-    ports:
-      - "127.0.0.1:${DEV_DB_PORT:-5433}:5432"
-    volumes:
-      - db-dev:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "dhextras_dev", "-d", "dhextras_dev"]
-      interval: 5s
-      retries: 10
-
-volumes:
-  db-dev:
+    network_mode: host
