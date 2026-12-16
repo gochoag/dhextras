@@ -10,8 +10,9 @@ Documento vivo (versionado en Git, **sin secretos ni credenciales**) para que cu
 |---|---|---|---|
 | Reglas, producto y prototipo `PROTO-001 v3` | `design/proto-001` | Mergeado en `main` | Aprobado por el usuario; `DESIGN.md` y `PRODUCT.md` actualizados |
 | Base de datos PostgreSQL 17 + API Bun + Deploy VPS | `feat/backend-api` | Mergeado en `main` | `48 pass / 0 fail`; Jurado Neutral `APPROVED`; `vps-check`, `hadolint`, `Trivy` (0 críticas) y carga `oha` en verde |
-| App nativa Android + `PROTO-001 v4` + CLI interactivo | `feat/android-app` | **Implementada y verificada en teléfono físico, pendiente de commit/PR** | Backend `54 pass / 0 fail` (718 aserciones, `tsc --noEmit` limpio); Android `54 pass / 0 fail` (12 suites); Jurado Neutral `APPROVED` (0 hallazgos críticos/medios); `app-localRelease.apk` R8 (`1.82 MB`, p50 `9 ms` / p99 `73 ms` en `gfxinfo`) instalado y verificado en vivo por ADB en ambos roles |
-| Despliegue final en VPS Tecnomovil + APK Release firmado | Pendiente | Por iniciar tras merge de `feat/android-app` | Pendiente definir dominio API, confirmar puertos (`8141`/`8142`), `projects.yml`, secrets GH Actions, keystore release e ícono final |
+| App nativa Android + `PROTO-001 v4` + CLI interactivo | `feat/android-app` | Mergeado en `main` | Backend `54 pass / 0 fail`; Android `54 pass / 0 fail`; Jurado Neutral `APPROVED`; `app-localRelease.apk` R8 (`p50 9 ms`) verificado en vivo |
+| Alerta modal `SÍ / NO` con voz (`PROTO-002 v2`) y alarma exacta | `feat/reminder-sound-and-polish` | **Implementada y verificada en teléfono físico, pendiente de pruebas del usuario y commit/PR** | Android `58 pass / 0 fail` (13 suites); Jurado Neutral `APPROVED` (0 hallazgos); `app-localRelease.apk` (`1.87 MB`, R8) instalado; `AlarmClock` (`Next wake from idle`), modal `ReminderAlertActivity` y audio `reminder_alert.mp3` verificados en vivo por ADB |
+| Despliegue final en VPS Tecnomovil + APK Release firmado | Pendiente | Por iniciar tras merge de `feat/reminder-sound-and-polish` | Pendiente definir dominio API, confirmar puertos (`8141`/`8142`), `projects.yml`, secrets GH Actions y keystore release |
 
 ---
 

@@ -124,9 +124,27 @@
     <string name="alerts_test_sent">Aviso enviado</string>
     <string name="alerts_permission_needed">Activa los avisos del teléfono para recibir el recordatorio.</string>
     <string name="alerts_notification_channel_name">Recordatorios de registro</string>
+    <string name="alerts_notification_sound_channel_name">Recordatorios con voz</string>
     <string name="alerts_notification_channel_desc">Aviso diario si aún no anotaste tus horas o días extras.</string>
-    <string name="alerts_notification_title">¿Anotaste tus extras de hoy?</string>
-    <string name="alerts_notification_body">Toca aquí para anotar tus horas o días extras antes de descansar.</string>
+    <string name="alerts_notification_title">¿Trabajaste horas o días extras hoy?</string>
+    <string name="alerts_notification_body">Toca «Sí, anotar» para abrir la app o «No» para cerrar.</string>
+    <string name="alerts_notification_action_yes">Sí, anotar</string>
+    <string name="alerts_notification_action_no">No</string>
+
+    <!-- Reminder SÍ/NO Modal (PROTO-002 v2) -->
+    <string name="reminder_modal_title">¿Trabajaste horas o días extras hoy?</string>
+    <string name="reminder_modal_body">Si trabajaste extras, anótalos ahora para no olvidarlos.</string>
+    <string name="reminder_modal_yes">Sí, anotar ahora</string>
+    <string name="reminder_modal_no">No, hoy no</string>
+
+    <!-- One-time Reliability Permissions in Alerts -->
+    <string name="alerts_reliability_ready">Alerta protegida: sonará incluso con el celular bloqueado o tras reiniciar.</string>
+    <string name="alerts_setup_title">Configuración inicial (1 sola vez)</string>
+    <string name="alerts_setup_desc">Activa esto para que el aviso aparezca encima de otras apps y no se pause.</string>
+    <string name="alerts_setup_overlay_button">Activar aviso sobre otras apps</string>
+    <string name="alerts_setup_overlay_done">Aviso sobre otras apps activo</string>
+    <string name="alerts_setup_battery_button">Permitir sin ahorro de batería</string>
+    <string name="alerts_setup_battery_done">Batería sin restricciones</string>
 
     <string name="account_section_title">Tu cuenta</string>
     <string name="account_name_row">Nombre: %1$s</string>

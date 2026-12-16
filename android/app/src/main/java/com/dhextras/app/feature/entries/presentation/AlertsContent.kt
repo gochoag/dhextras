@@ -1,7 +1,11 @@
 package com.dhextras.app.feature.entries.presentation
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -25,12 +29,20 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.dhextras.app.R
 import com.dhextras.app.core.data.reminder.ReminderNotificationHelper
 import com.dhextras.app.core.domain.ReminderSettings
@@ -38,6 +50,7 @@ import com.dhextras.app.core.domain.UserProfile
 import com.dhextras.app.core.ui.components.DangerOutlinedButton
 import com.dhextras.app.core.ui.components.DhIcons
 import com.dhextras.app.core.ui.components.OutlinedActionButton
+import com.dhextras.app.core.ui.components.PrimaryActionButton
 import com.dhextras.app.core.ui.components.TonalActionButton
 import com.dhextras.app.core.ui.theme.DhColors
 import com.dhextras.app.core.ui.theme.DhTextStyles
@@ -56,6 +69,27 @@ fun AlertsContent(
 ) {
     val palette = LocalWorldPalette.current
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    var canDrawOverlays by remember {
+        mutableStateOf(ReminderNotificationHelper.canDrawOverlays(context))
+    }
+    var ignoringBatteryOpt by remember {
+        mutableStateOf(ReminderNotificationHelper.isIgnoringBatteryOptimizations(context))
+    }
+
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                canDrawOverlays = ReminderNotificationHelper.canDrawOverlays(context)
+                ignoringBatteryOpt = ReminderNotificationHelper.isIgnoringBatteryOptimizations(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -191,6 +225,34 @@ fun AlertsContent(
             }
         }
 
+        // One-time reliability setup card (overlay + battery exemption)
+        if (reminderSettings.enabled) {
+            ReminderReliabilityCard(
+                canDrawOverlays = canDrawOverlays,
+                ignoringBatteryOpt = ignoringBatteryOpt,
+                onRequestOverlay = {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:${context.packageName}"),
+                    )
+                    runCatching { context.startActivity(intent) }
+                },
+                onRequestBatteryExemption = {
+                    @SuppressLint("BatteryLife")
+                    val intent = Intent(
+                        Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                        Uri.parse("package:${context.packageName}"),
+                    )
+                    val launched = runCatching { context.startActivity(intent) }.isSuccess
+                    if (!launched) {
+                        runCatching {
+                            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                        }
+                    }
+                },
+            )
+        }
+
         // Worker Account Summary Card
         Column(
             modifier = Modifier
@@ -246,6 +308,96 @@ fun AlertsContent(
         }
 
         Spacer(Modifier.height(78.dp))
+    }
+}
+
+@Composable
+private fun ReminderReliabilityCard(
+    canDrawOverlays: Boolean,
+    ignoringBatteryOpt: Boolean,
+    onRequestOverlay: () -> Unit,
+    onRequestBatteryExemption: () -> Unit,
+) {
+    val palette = LocalWorldPalette.current
+    val shape = RoundedCornerShape(16.dp)
+
+    if (canDrawOverlays && ignoringBatteryOpt) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(palette.accentContainer)
+                .border(2.dp, palette.accent, shape)
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = DhIcons.Check,
+                contentDescription = null,
+                tint = palette.onAccentContainer,
+                modifier = Modifier.size(22.dp),
+            )
+            Text(
+                text = stringResource(R.string.alerts_reliability_ready),
+                style = DhTextStyles.LabelLarge,
+                color = palette.onAccentContainer,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        return
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(DhColors.WarningBg)
+            .border(2.dp, DhColors.WarningBorder, shape)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.alerts_setup_title),
+            style = DhTextStyles.TitleMedium,
+            color = DhColors.WarningInk,
+        )
+        Text(
+            text = stringResource(R.string.alerts_setup_desc),
+            style = DhTextStyles.Body,
+            color = DhColors.WarningInk,
+        )
+
+        if (!canDrawOverlays) {
+            PrimaryActionButton(
+                text = stringResource(R.string.alerts_setup_overlay_button),
+                icon = DhIcons.Bell,
+                onClick = onRequestOverlay,
+                height = 56.dp,
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.alerts_setup_overlay_done),
+                style = DhTextStyles.LabelLarge,
+                color = palette.accent,
+            )
+        }
+
+        if (!ignoringBatteryOpt) {
+            OutlinedActionButton(
+                text = stringResource(R.string.alerts_setup_battery_button),
+                icon = DhIcons.Shield,
+                onClick = onRequestBatteryExemption,
+                modifier = Modifier.fillMaxWidth(),
+                height = 56.dp,
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.alerts_setup_battery_done),
+                style = DhTextStyles.LabelLarge,
+                color = palette.accent,
+            )
+        }
     }
 }
 

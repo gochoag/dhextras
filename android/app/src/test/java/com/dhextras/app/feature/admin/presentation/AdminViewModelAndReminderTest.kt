@@ -1,11 +1,11 @@
 package com.dhextras.app.feature.admin.presentation
 
-import com.dhextras.app.core.data.reminder.WorkManagerReminderScheduler
 import com.dhextras.app.core.domain.AdminEntriesFilter
 import com.dhextras.app.core.domain.AppError
 import com.dhextras.app.core.domain.AppResult
 import com.dhextras.app.core.domain.EntryType
 import com.dhextras.app.core.domain.LotCode
+import com.dhextras.app.core.domain.ReminderSchedulePolicy
 import com.dhextras.app.core.domain.SyncState
 import com.dhextras.app.core.domain.UserProfile
 import com.dhextras.app.core.domain.UserRole
@@ -307,11 +307,11 @@ class AdminViewModelAndReminderTest {
     fun reminderDelayComputesSameDayBeforeTargetHourAndNextDayAfter() {
         val zone = ZoneId.of("America/Lima")
         val beforeTarget = ZonedDateTime.of(2026, 12, 15, 17, 30, 0, 0, zone)
-        val delaySameDay = WorkManagerReminderScheduler.computeDelayUntilNextHourMillis(19, beforeTarget)
+        val delaySameDay = ReminderSchedulePolicy.computeDelayUntilNextHourMillis(19, beforeTarget)
         assertEquals(90L * 60L * 1000L, delaySameDay)
 
         val afterTarget = ZonedDateTime.of(2026, 12, 15, 19, 0, 0, 0, zone)
-        val delayNextDay = WorkManagerReminderScheduler.computeDelayUntilNextHourMillis(19, afterTarget)
+        val delayNextDay = ReminderSchedulePolicy.computeDelayUntilNextHourMillis(19, afterTarget)
         assertEquals(24L * 60L * 60L * 1000L, delayNextDay)
         assertTrue(delayNextDay > delaySameDay)
     }

@@ -1,5 +1,6 @@
 package com.dhextras.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dhextras.app.core.data.reminder.ReminderNotificationHelper
 import com.dhextras.app.core.domain.UserRole
 import com.dhextras.app.core.ui.theme.AppWorld
 import com.dhextras.app.core.ui.theme.DhExtrasTheme
@@ -23,6 +25,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        dismissReminderNotificationIfRequested(intent)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.WHITE, Color.WHITE),
@@ -55,11 +58,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // Schedule smart reminder off the main thread when a worker session is active
+            // Schedule exact alarm off the main thread for workers; cancel for logged-out/admin sessions
             LaunchedEffect(currentUser?.id, currentUser?.role) {
-                if (currentUser?.role == UserRole.WORKER) {
-                    withContext(Dispatchers.IO) {
+                withContext(Dispatchers.IO) {
+                    if (currentUser?.role == UserRole.WORKER) {
                         container.reminderScheduler.applySettings(container.reminderSettingsStore.read())
+                    } else {
+                        container.reminderScheduler.cancel()
                     }
                 }
             }
@@ -84,6 +89,18 @@ class MainActivity : ComponentActivity() {
                     WorkerShellScreen(viewModel = workerViewModel)
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        dismissReminderNotificationIfRequested(intent)
+    }
+
+    private fun dismissReminderNotificationIfRequested(intent: Intent?) {
+        if (intent?.getBooleanExtra(ReminderNotificationHelper.EXTRA_DISMISS_REMINDER_NOTIFICATION, false) == true) {
+            ReminderNotificationHelper.cancelReminderNotification(this)
         }
     }
 }
