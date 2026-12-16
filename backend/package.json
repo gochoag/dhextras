@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "bun --watch src/main.ts",
     "start": "bun run src/main.ts",
     "migrate": "bun run src/shared/infrastructure/db/migrate.ts",
-    "bootstrap-superadmin": "bun run src/cli/bootstrap-superadmin.ts",
+    "create-superadmin": "bun run src/cli/create-superadmin.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

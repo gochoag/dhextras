@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DH Extras</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Anota tus horas extras y días extras.</string>
+    <string name="login_username_label">Usuario</string>
+    <string name="login_username_placeholder">Escribe tu usuario</string>
+    <string name="login_password_label">Clave</string>
+    <string name="login_password_placeholder">Escribe tu clave</string>
+    <string name="login_show_password">Ver clave</string>
+    <string name="login_hide_password">Ocultar clave</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_submitting">Entrando…</string>
+    <string name="login_help_note">Si olvidaste tu clave, pídela al administrador.</string>
+
+    <!-- Status Badges -->
+    <string name="status_synced">Respaldado</string>
+    <string name="status_offline">Sin internet</string>
+    <string name="status_error">Sin conexión</string>
+    <string name="status_pending_phone">En teléfono</string>
+
+    <!-- Worker Navigation & Titles -->
+    <string name="tab_hours">Horas</string>
+    <string name="tab_days">Días</string>
+    <string name="tab_alerts">Alertas</string>
+    <string name="title_hours">Horas extras</string>
+    <string name="title_days">Días extras</string>
+    <string name="title_alerts">Alertas</string>
+
+    <!-- Month Navigation -->
+    <string name="month_prev">Ant.</string>
+    <string name="month_next">Sig.</string>
+    <string name="month_january">Enero</string>
+    <string name="month_february">Febrero</string>
+    <string name="month_march">Marzo</string>
+    <string name="month_april">Abril</string>
+    <string name="month_may">Mayo</string>
+    <string name="month_june">Junio</string>
+    <string name="month_july">Julio</string>
+    <string name="month_august">Agosto</string>
+    <string name="month_september">Septiembre</string>
+    <string name="month_october">Octubre</string>
+    <string name="month_november">Noviembre</string>
+    <string name="month_december">Diciembre</string>
+    <string name="weekday_monday">Lunes</string>
+    <string name="weekday_tuesday">Martes</string>
+    <string name="weekday_wednesday">Miércoles</string>
+    <string name="weekday_thursday">Jueves</string>
+    <string name="weekday_friday">Viernes</string>
+    <string name="weekday_saturday">Sábado</string>
+    <string name="weekday_sunday">Domingo</string>
+
+    <!-- Worker Ledger Actions & States -->
+    <string name="cta_add_hours">Anotar horas extras</string>
+    <string name="cta_add_days">Anotar días extras</string>
+    <string name="past_month_readonly_notice">Mes cerrado. Solo puedes revisar y enviar al jefe.</string>
+    <string name="empty_hours_title">Aún no anotas horas extras</string>
+    <string name="empty_days_title">Aún no anotas días extras</string>
+    <string name="empty_current_month_body">Toca el botón de arriba para anotar tu fecha y lotes.</string>
+    <string name="empty_past_month_body">No hay registros en este mes.</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_correct">Corregir</string>
+    <string name="action_delete">Borrar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="action_back">Volver</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm_delete">Sí, borrar</string>
+
+    <!-- Boss Report -->
+    <string name="boss_report_title">Enviar al jefe</string>
+    <string name="boss_report_hours_title">Hoja de horas</string>
+    <string name="boss_report_days_title">Hoja de días</string>
+    <string name="boss_report_button">Enviar al jefe</string>
+    <string name="boss_report_count_one">%1$d fecha anotada</string>
+    <string name="boss_report_count_many">%1$d fechas anotadas</string>
+    <string name="boss_report_share_whatsapp">Enviar por WhatsApp</string>
+    <string name="boss_report_share_chooser">Enviar hoja al jefe</string>
+    <string name="boss_report_image_desc">Hoja estilo cuaderno lista para enviar por WhatsApp</string>
+    <string name="boss_report_share_error">No se pudo preparar la imagen para compartir.</string>
+
+    <!-- Guided Entry Editor -->
+    <string name="editor_date_today">Hoy</string>
+    <string name="editor_date_yesterday">Ayer</string>
+    <string name="editor_date_other">Otro día</string>
+    <string name="editor_date_change">Cambiar</string>
+    <string name="editor_date_close">Cerrar</string>
+    <string name="editor_date_editing_tag">Editando</string>
+    <string name="editor_add_lot_heading">Agrega el lote</string>
+    <string name="editor_change_letter">Letra</string>
+    <string name="editor_keypad_erase">Borrar</string>
+    <string name="editor_add_lot_empty">Agregar lote</string>
+    <string name="editor_add_lot_code">Agregar lote %1$s</string>
+    <string name="editor_remove_lot">Quitar</string>
+    <string name="editor_save">Guardar</string>
+    <string name="editor_saving">Guardando…</string>
+    <string name="editor_preview_placeholder">%1$s LOTE …</string>
+    <string name="editor_preview_draft">Lote: %1$s</string>
+    <string name="editor_lot_error_zero">El número del lote va de 1 a 99 (sin cero al inicio).</string>
+    <string name="editor_lot_error_duplicate">El lote %1$s ya está en la lista.</string>
+    <string name="editor_lot_error_incomplete">Elige una letra y un número del 1 al 99.</string>
+    <string name="editor_lot_error_max">Solo puedes agregar hasta 30 lotes por fecha.</string>
+    <string name="editor_error_no_lots">Agrega al menos un lote antes de guardar.</string>
+    <string name="editor_saved_snackbar">Registro guardado</string>
+    <string name="editor_saved_offline_snackbar">Guardado en el teléfono</string>
+    <string name="editor_deleted_snackbar">Registro borrado</string>
+    <string name="editor_restored_snackbar">Registro recuperado</string>
+
+    <!-- Delete Confirmation -->
+    <string name="delete_dialog_title">¿Borrar este registro?</string>
+    <string name="delete_dialog_body">Se quitará %1$s de la lista.</string>
+
+    <!-- Alerts & Account (Worker) -->
+    <string name="alerts_toggle_title">Recordatorio diario</string>
+    <string name="alerts_toggle_subtitle">Te avisa solo si aún no anotaste hoy.</string>
+    <string name="alerts_hour_title">Hora del aviso</string>
+    <string name="alerts_hour_18">6:00 PM</string>
+    <string name="alerts_hour_19">7:00 PM</string>
+    <string name="alerts_hour_20">8:00 PM</string>
+    <string name="alerts_hour_21">9:00 PM</string>
+    <string name="alerts_test_button">Probar aviso</string>
+    <string name="alerts_test_sent">Aviso enviado</string>
+    <string name="alerts_permission_needed">Activa los avisos del teléfono para recibir el recordatorio.</string>
+    <string name="alerts_notification_channel_name">Recordatorios de registro</string>
+    <string name="alerts_notification_channel_desc">Aviso diario si aún no anotaste tus horas o días extras.</string>
+    <string name="alerts_notification_title">¿Anotaste tus extras de hoy?</string>
+    <string name="alerts_notification_body">Toca aquí para anotar tus horas o días extras antes de descansar.</string>
+
+    <string name="account_section_title">Tu cuenta</string>
+    <string name="account_name_row">Nombre: %1$s</string>
+    <string name="account_username_row">Usuario: %1$s</string>
+    <string name="account_backup_synced">Respaldo: Guardado y respaldado</string>
+    <string name="account_backup_pending">Respaldo: Guardado en el teléfono, esperando internet</string>
+    <string name="account_sync_now">Respaldar ahora</string>
+    <string name="account_logout">Cerrar sesión</string>
+    <string name="logout_dialog_title">¿Cerrar sesión?</string>
+    <string name="logout_dialog_body">Tendrás que escribir tu usuario y clave para volver a entrar.</string>
+    <string name="logout_dialog_pending_warning">Tienes %1$d registro(s) sin respaldar en internet. Si sales ahora se perderán de este teléfono.</string>
+    <string name="logout_dialog_confirm">Sí, salir</string>
+
+    <!-- Superadmin Console -->
+    <string name="admin_tab_entries">Registros</string>
+    <string name="admin_tab_workers">Trabajadores</string>
+    <string name="admin_tab_account">Cuenta</string>
+    <string name="admin_title_entries">Administrador</string>
+    <string name="admin_title_workers">Trabajadores</string>
+    <string name="admin_title_account">Cuenta</string>
+    <string name="admin_viewing_worker">Viendo a: %1$s</string>
+    <string name="admin_view_all">Ver todos</string>
+    <string name="admin_filter_worker_label">Trabajador</string>
+    <string name="admin_filter_all_workers">Todos los trabajadores</string>
+    <string name="admin_filter_lot_label">Buscar lote</string>
+    <string name="admin_filter_lot_placeholder">Ej. A10 o B</string>
+    <string name="admin_chip_all">Todos</string>
+    <string name="admin_chip_hours">Horas</string>
+    <string name="admin_chip_days">Días</string>
+    <string name="admin_results_one">%1$d registro</string>
+    <string name="admin_results_many">%1$d registros</string>
+    <string name="admin_add_entry">Agregar registro</string>
+    <string name="admin_empty_entries">No hay registros con estos filtros.</string>
+    <string name="admin_editor_banner_worker">Trabajador: %1$s</string>
+    <string name="admin_editor_select_worker">Elegir trabajador</string>
+    <string name="admin_editor_select_type">Tipo de registro</string>
+    <string name="admin_error_select_worker">Elige un trabajador antes de guardar.</string>
+    <string name="admin_no_workers_yet">Crea primero un trabajador en la pestaña Trabajadores.</string>
+
+    <!-- Superadmin Workers Directory -->
+    <string name="admin_create_worker_cta">Crear trabajador</string>
+    <string name="admin_search_worker_label">Buscar trabajador</string>
+    <string name="admin_search_worker_placeholder">Nombre o usuario</string>
+    <string name="admin_worker_username_row">Usuario: %1$s</string>
+    <string name="admin_worker_hours_count_one">Horas: %1$d fecha</string>
+    <string name="admin_worker_hours_count">Horas: %1$d fechas</string>
+    <string name="admin_worker_days_count_one">Días: %1$d fecha</string>
+    <string name="admin_worker_days_count">Días: %1$d fechas</string>
+    <string name="admin_worker_view_entries">Ver sus registros</string>
+    <string name="admin_worker_reset_password">Cambiar clave</string>
+    <string name="admin_empty_workers">No se encontraron trabajadores.</string>
+
+    <!-- Create Worker Dialog -->
+    <string name="create_worker_title">Crear trabajador</string>
+    <string name="create_worker_fullname_label">Nombre y Apellido</string>
+    <string name="create_worker_fullname_placeholder">Ej. Juan Pérez</string>
+    <string name="create_worker_username_label">Usuario</string>
+    <string name="create_worker_username_placeholder">Ej. jperez</string>
+    <string name="create_worker_password_label">Clave inicial</string>
+    <string name="create_worker_password_placeholder">Mínimo 6 caracteres</string>
+    <string name="create_worker_submit">Guardar trabajador</string>
+    <string name="create_worker_success">Trabajador creado</string>
+
+    <!-- Reset Password Dialog -->
+    <string name="reset_password_title">Cambiar clave</string>
+    <string name="reset_password_subtitle">Nueva clave para %1$s (%2$s)</string>
+    <string name="reset_password_label">Nueva clave</string>
+    <string name="reset_password_placeholder">Mínimo 6 caracteres</string>
+    <string name="reset_password_submit">Guardar nueva clave</string>
+    <string name="reset_password_success">Clave actualizada</string>
+
+    <!-- Validation & Human-Friendly Error Messages -->
+    <string name="error_invalid_credentials">Usuario o clave incorrectos.</string>
+    <string name="error_account_disabled">Tu cuenta está desactivada. Habla con el administrador.</string>
+    <string name="error_session_expired">Tu sesión terminó. Vuelve a entrar con tu usuario y clave.</string>
+    <string name="error_no_internet">No hay internet en este momento.</string>
+    <string name="error_server_unavailable">No se pudo conectar con el respaldo. Intenta de nuevo en un momento.</string>
+    <string name="error_rate_limited">Demasiados intentos seguidos. Espera unos minutos e intenta otra vez.</string>
+    <string name="error_past_month_locked">Los meses pasados ya están cerrados. Pide al administrador si falta corregir algo.</string>
+    <string name="error_future_date">No puedes anotar una fecha que todavía no llega.</string>
+    <string name="error_invalid_lot">Revisa el lote: usa una letra y un número del 1 al 99.</string>
+    <string name="error_duplicate_username">Ese usuario ya existe. Elige otro distinto.</string>
+    <string name="error_not_found">No se encontró el registro solicitado.</string>
+    <string name="error_forbidden">No tienes permiso para realizar esta acción.</string>
+    <string name="error_fullname_invalid">Escribe el nombre y apellido completo (mínimo 3 letras).</string>
+    <string name="error_username_invalid">El usuario debe tener entre 3 y 40 letras minúsculas, números o punto.</string>
+    <string name="error_password_invalid">La clave debe tener al menos 6 caracteres.</string>
+    <string name="error_login_required">Escribe tu usuario y tu clave para entrar.</string>
+    <string name="error_generic">No se pudo completar la operación. Intenta otra vez.</string>
+</resources>

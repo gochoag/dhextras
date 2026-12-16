@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { bootstrapSuperadmin } from "../../src/cli/bootstrap-superadmin";
+import { createSuperadmin } from "../../src/cli/create-superadmin";
 import type { Database } from "../../src/shared/infrastructure/db/pool";
 import type { AppInstance } from "../../src/shared/infrastructure/http/app";
 import {
@@ -40,7 +40,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
     clock = new FakeClock("2026-12-15T18:30:00-05:00");
     app = createTestApp(db, clock);
 
-    const admin = await bootstrapSuperadmin(db, {
+    const admin = await createSuperadmin(db, {
       fullName: "Alex Admin",
       username: "admin.field",
       password: "AdminPassword123!",
@@ -80,7 +80,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: worker1.token,
-        body: { entryType: "hours", workDate: "2026-12-14", lots: ["a10", "B20", "c02"] },
+        body: { entryType: "hours", workDate: "2026-12-14", lots: ["a10", "B20", "c2"] },
       }),
     );
     expect(createHours.status).toBe(201);
@@ -89,8 +89,8 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       entry: { id: string; lots: string[]; literalFormat: string; workerFullName: string };
     };
     expect(hJson.created).toBe(true);
-    expect(hJson.entry.lots).toEqual(["A10", "B20", "C02"]);
-    expect(hJson.entry.literalFormat).toBe("14/12/2026 LOTE A10-B20-C02");
+    expect(hJson.entry.lots).toEqual(["A10", "B20", "C2"]);
+    expect(hJson.entry.literalFormat).toBe("14/12/2026 LOTE A10 y B20 y C2");
     expect(hJson.entry.workerFullName).toBe("Carlos Mendoza");
 
     const createDays = await app.fetch(
@@ -106,14 +106,14 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: worker1.token,
-        body: { entryType: "hours", workDate: "2026-12-14", lots: ["A10", "F05"] },
+        body: { entryType: "hours", workDate: "2026-12-14", lots: ["A10", "F5"] },
       }),
     );
     expect(updateHours.status).toBe(200);
     const updatedJson = (await updateHours.json()) as { created: boolean; entry: { id: string; lots: string[] } };
     expect(updatedJson.created).toBe(false);
     expect(updatedJson.entry.id).toBe(hJson.entry.id);
-    expect(updatedJson.entry.lots).toEqual(["A10", "F05"]);
+    expect(updatedJson.entry.lots).toEqual(["A10", "F5"]);
 
     // Worker deletes their own current-month hours entry -> 204 and removed from PostgreSQL
     const selfDelete = await app.fetch(
@@ -154,7 +154,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: worker1.token,
-        body: { targetUserId: worker2.id, entryType: "hours", workDate: "2026-12-14", lots: ["A01"] },
+        body: { targetUserId: worker2.id, entryType: "hours", workDate: "2026-12-14", lots: ["A1"] },
       }),
     );
     expect(sneakWrite.status).toBe(201);
@@ -183,7 +183,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: adminToken,
-        body: { targetUserId: worker1.id, entryType: "hours", workDate: "2026-11-27", lots: ["B04", "D12"] },
+        body: { targetUserId: worker1.id, entryType: "hours", workDate: "2026-11-27", lots: ["B4", "D12"] },
       }),
     );
     expect(adminPastCreate.status).toBe(201);
@@ -194,14 +194,14 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: adminToken,
-        body: { targetUserId: worker1.id, entryType: "hours", workDate: "2026-11-27", lots: ["B04", "E05"] },
+        body: { targetUserId: worker1.id, entryType: "hours", workDate: "2026-11-27", lots: ["B4", "E5"] },
       }),
     );
     expect(adminPastUpdate.status).toBe(200);
     const pastUpdJson = (await adminPastUpdate.json()) as { created: boolean; entry: { id: string; lots: string[] } };
     expect(pastUpdJson.created).toBe(false);
     expect(pastUpdJson.entry.id).toBe(pastEntryId);
-    expect(pastUpdJson.entry.lots).toEqual(["B04", "E05"]);
+    expect(pastUpdJson.entry.lots).toEqual(["B4", "E5"]);
 
     const auditRow = await db.query<{ created_by: string; updated_by: string }>(
       "SELECT created_by, updated_by FROM work_entries WHERE id = $1",
@@ -220,7 +220,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: worker1.token,
-        body: { entryType: "hours", workDate: "2026-11-27", lots: ["B04"] },
+        body: { entryType: "hours", workDate: "2026-11-27", lots: ["B4"] },
       }),
     );
     expect(workerPastWrite.status).toBe(403);
@@ -244,7 +244,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
         makeJsonRequest("/api/v1/work-entries", {
           method: "PUT",
           token,
-          body: { ...extra, entryType: "hours", workDate: "2026-12-16", lots: ["A01"] },
+          body: { ...extra, entryType: "hours", workDate: "2026-12-16", lots: ["A1"] },
         }),
       );
       expect(futureWrite.status).toBe(422);
@@ -279,7 +279,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: rolloverToken,
-        body: { entryType: "hours", workDate: "2026-11-30", lots: ["A01"] },
+        body: { entryType: "hours", workDate: "2026-11-30", lots: ["A1"] },
       }),
     );
     expect(nov30Allowed.status).toBe(201);
@@ -288,7 +288,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: rolloverToken,
-        body: { entryType: "hours", workDate: "2026-12-01", lots: ["A01"] },
+        body: { entryType: "hours", workDate: "2026-12-01", lots: ["A1"] },
       }),
     );
     expect(dec1TooEarly.status).toBe(422);
@@ -300,7 +300,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
   test("superadmin multi-filter ledger, real pagination, wildcard escaping, and boundary error handling", async () => {
     for (const payload of [
       { targetUserId: worker1.id, entryType: "hours", workDate: "2026-12-14", lots: ["A10", "B20"] },
-      { targetUserId: worker1.id, entryType: "days", workDate: "2026-12-13", lots: ["C02"] },
+      { targetUserId: worker1.id, entryType: "days", workDate: "2026-12-13", lots: ["C2"] },
       { targetUserId: worker2.id, entryType: "hours", workDate: "2026-12-14", lots: ["F18", "B20"] },
     ]) {
       const r = await app.fetch(
@@ -356,7 +356,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
       makeJsonRequest("/api/v1/work-entries", {
         method: "PUT",
         token: adminToken,
-        body: { entryType: "hours", workDate: "2026-12-15", lots: ["A01"] },
+        body: { entryType: "hours", workDate: "2026-12-15", lots: ["A1"] },
       }),
     );
     expect(missingTarget.status).toBe(400);
@@ -367,7 +367,7 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
         makeJsonRequest("/api/v1/work-entries", {
           method: "PUT",
           token: adminToken,
-          body: { targetUserId: invalidTarget, entryType: "hours", workDate: "2026-12-15", lots: ["A01"] },
+          body: { targetUserId: invalidTarget, entryType: "hours", workDate: "2026-12-15", lots: ["A1"] },
         }),
       );
       expect(badTarget.status).toBe(404);
@@ -376,11 +376,12 @@ describe("Work Entries API integration (IDOR isolation, month locks, timezone ro
 
     // HTTP-level validation for invalid lots, invalid calendar date, partial month params, bad entryType, bad UUID/encoding
     for (const [badBody, expectedCode] of [
-      [{ entryType: "hours", workDate: "2026-12-15", lots: ["A00"] }, "INVALID_LOT_CODE"],
-      [{ entryType: "hours", workDate: "2026-12-15", lots: ["Ñ05"] }, "INVALID_LOT_CODE"],
+      [{ entryType: "hours", workDate: "2026-12-15", lots: ["A0"] }, "INVALID_LOT_CODE"],
+      [{ entryType: "hours", workDate: "2026-12-15", lots: ["A05"] }, "INVALID_LOT_CODE"],
+      [{ entryType: "hours", workDate: "2026-12-15", lots: ["\u00D15"] }, "INVALID_LOT_CODE"],
       [{ entryType: "hours", workDate: "2026-12-15", lots: ["A10", "a10"] }, "INVALID_LOT_CODE"],
       [{ entryType: "hours", workDate: "2026-12-15", lots: [] }, "VALIDATION_ERROR"],
-      [{ entryType: "hours", workDate: "2026-02-29", lots: ["A01"] }, "INVALID_WORK_DATE"],
+      [{ entryType: "hours", workDate: "2026-02-29", lots: ["A1"] }, "INVALID_WORK_DATE"],
     ] as const) {
       const r = await app.fetch(
         makeJsonRequest("/api/v1/work-entries", {

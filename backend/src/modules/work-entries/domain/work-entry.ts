@@ -8,7 +8,7 @@ export interface WorkEntry {
   readonly entryType: EntryType;
   readonly workDate: string; // YYYY-MM-DD
   readonly lots: string[];
-  readonly literalFormat: string; // DD/MM/YYYY LOTE A10-B20
+  readonly literalFormat: string; // DD/MM/YYYY LOTE A10 y B20
   readonly createdAt: string;
   readonly updatedAt: string;
 }

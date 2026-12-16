@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { bootstrapSuperadmin } from "../../src/cli/bootstrap-superadmin";
+import { createSuperadmin } from "../../src/cli/create-superadmin";
 import { AppError } from "../../src/shared/domain/errors";
 import type { Database } from "../../src/shared/infrastructure/db/pool";
 import { createApp } from "../../src/shared/infrastructure/http/app";
@@ -61,11 +61,11 @@ describe("Health endpoint (no-DB CI mode) and Superadmin CLI provisioning", () =
     }
   });
 
-  test("bootstrapSuperadmin creates account, rotates password & fullName idempotently, and refuses worker collision", async () => {
+  test("createSuperadmin creates account, rotates password & fullName idempotently, and refuses worker collision", async () => {
     const clock = new FakeClock("2026-12-15T18:30:00-05:00");
     const app = createTestApp(db, clock);
 
-    const first = await bootstrapSuperadmin(db, {
+    const first = await createSuperadmin(db, {
       fullName: "Alex Owner",
       username: "Admin.VPS",
       password: "InitialSuperPassword1!",
@@ -88,8 +88,8 @@ describe("Health endpoint (no-DB CI mode) and Superadmin CLI provisioning", () =
     };
     expect(session1.user.role).toBe("superadmin");
 
-    // Re-running bootstrap rotates password, updates fullName, and revokes existing refresh tokens
-    const second = await bootstrapSuperadmin(db, {
+    // Re-running createSuperadmin rotates password, updates fullName, and revokes existing refresh tokens
+    const second = await createSuperadmin(db, {
       fullName: "Alex Owner Updated",
       username: "admin.vps",
       password: "RotatedSuperPassword2!",
@@ -135,7 +135,7 @@ describe("Health endpoint (no-DB CI mode) and Superadmin CLI provisioning", () =
     };
     expect(login2Body.user.fullName).toBe("Alex Owner Updated");
 
-    // Create a worker, then prove bootstrapSuperadmin refuses worker username collision with 409 DUPLICATE_USERNAME
+    // Create a worker, then prove createSuperadmin refuses worker username collision with 409 DUPLICATE_USERNAME
     const workerCreate = await app.fetch(
       makeJsonRequest("/api/v1/admin/workers", {
         method: "POST",
@@ -146,7 +146,7 @@ describe("Health endpoint (no-DB CI mode) and Superadmin CLI provisioning", () =
     expect(workerCreate.status).toBe(201);
 
     try {
-      await bootstrapSuperadmin(db, {
+      await createSuperadmin(db, {
         fullName: "Hijack Attempt",
         username: "carlos.worker",
         password: "RotatedSuperPassword2!",

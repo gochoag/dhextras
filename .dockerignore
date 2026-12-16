@@ -3,6 +3,8 @@
 .github
 .env
 .env.*
+**/.env
+**/.env.*
 *.log
 deploy/
 **/*.pem
