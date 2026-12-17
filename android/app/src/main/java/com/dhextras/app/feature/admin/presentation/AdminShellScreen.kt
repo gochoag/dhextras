@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dhextras.app.BuildConfig
 import com.dhextras.app.R
 import com.dhextras.app.core.domain.EntryType
 import com.dhextras.app.core.domain.UserRole
@@ -69,6 +72,8 @@ import java.time.LocalDate
 @Composable
 fun AdminShellScreen(
     viewModel: AdminViewModel,
+    isCheckingUpdate: Boolean = false,
+    onCheckUpdate: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val today = viewModel.today()
@@ -139,7 +144,9 @@ fun AdminShellScreen(
                         )
                         AdminTab.ACCOUNT -> AdminAccountContent(
                             state = state,
+                            isCheckingUpdate = isCheckingUpdate,
                             onRefreshAll = viewModel::loadAll,
+                            onCheckUpdate = onCheckUpdate,
                             onRequestLogout = viewModel::requestLogout,
                         )
                     }
@@ -830,13 +837,16 @@ private fun WorkerDirectoryCard(
 @Composable
 private fun AdminAccountContent(
     state: AdminUiState,
+    isCheckingUpdate: Boolean,
     onRefreshAll: () -> Unit,
+    onCheckUpdate: () -> Unit,
     onRequestLogout: () -> Unit,
 ) {
     val palette = LocalWorldPalette.current
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -864,11 +874,25 @@ private fun AdminAccountContent(
                 style = DhTextStyles.Body,
                 color = palette.inkVariant,
             )
+            Text(
+                text = stringResource(R.string.update_version_row, BuildConfig.VERSION_NAME),
+                style = DhTextStyles.LabelMedium.copy(fontFeatureSettings = "tnum"),
+                color = palette.inkVariant,
+            )
 
             OutlinedActionButton(
                 text = stringResource(R.string.action_retry),
                 icon = DhIcons.Refresh,
                 onClick = onRefreshAll,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedActionButton(
+                text = stringResource(
+                    if (isCheckingUpdate) R.string.update_checking_button else R.string.update_check_button,
+                ),
+                icon = DhIcons.Refresh,
+                onClick = onCheckUpdate,
+                enabled = !isCheckingUpdate,
                 modifier = Modifier.fillMaxWidth(),
             )
             DangerOutlinedButton(

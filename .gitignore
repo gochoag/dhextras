@@ -13,6 +13,7 @@ build/
 *.aab
 *.keystore
 *.jks
+key.properties
 local.properties
 
 # Temporary verification, local prototypes, and runtime artifacts

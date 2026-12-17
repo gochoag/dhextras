@@ -46,7 +46,7 @@ fun resolveConfigUrl(gradleProp: String, envKey: String, fallback: String): Stri
 val releaseApiBaseUrl: String = resolveConfigUrl(
     gradleProp = "DHEXTRAS_API_BASE_URL",
     envKey = "ANDROID_RELEASE_API_BASE_URL",
-    fallback = "https://api.dhextras.tecnomovil.example",
+    fallback = "https://dhextras.ochylabs.top",
 )
 
 val debugApiBaseUrl: String = resolveConfigUrl(
@@ -54,6 +54,43 @@ val debugApiBaseUrl: String = resolveConfigUrl(
     envKey = "ANDROID_DEBUG_API_BASE_URL",
     fallback = "http://127.0.0.1:8000",
 )
+
+val githubReleaseApiUrl: String = resolveConfigUrl(
+    gradleProp = "DHEXTRAS_RELEASE_API_URL",
+    envKey = "ANDROID_RELEASE_CHECK_URL",
+    fallback = "https://api.github.com/repos/gochoag/dhextras/releases/latest",
+)
+
+val appVersionCode: Int = (project.findProperty("DHEXTRAS_VERSION_CODE") as String?)
+    ?.trim()
+    ?.toIntOrNull()
+    ?.coerceAtLeast(1)
+    ?: 1
+
+val appVersionName: String = (project.findProperty("DHEXTRAS_VERSION_NAME") as String?)
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?: "1.0.$appVersionCode"
+
+val releaseKeyProps = Properties().apply {
+    val keyPropsFile = rootProject.file("key.properties")
+    if (keyPropsFile.isFile) {
+        keyPropsFile.inputStream().use { load(it) }
+    }
+}
+val signingStoreFile: String? = System.getenv("ANDROID_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+    ?: releaseKeyProps.getProperty("storeFile")?.takeIf { it.isNotBlank() }
+val signingStorePassword: String? = System.getenv("ANDROID_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+    ?: releaseKeyProps.getProperty("storePassword")?.takeIf { it.isNotBlank() }
+val signingKeyAlias: String? = System.getenv("ANDROID_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+    ?: releaseKeyProps.getProperty("keyAlias")?.takeIf { it.isNotBlank() }
+val signingKeyPassword: String? = System.getenv("ANDROID_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+    ?: releaseKeyProps.getProperty("keyPassword")?.takeIf { it.isNotBlank() }
+
+val hasReleaseSigning: Boolean = signingStoreFile != null &&
+    signingStorePassword != null &&
+    signingKeyAlias != null &&
+    signingKeyPassword != null
 
 android {
     namespace = "com.dhextras.app"
@@ -63,10 +100,22 @@ android {
         applicationId = "com.dhextras.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
+        buildConfigField("String", "GITHUB_RELEASE_API_URL", "\"$githubReleaseApiUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(signingStoreFile!!)
+                storePassword = signingStorePassword
+                keyAlias = signingKeyAlias
+                keyPassword = signingKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -76,6 +125,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

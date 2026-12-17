@@ -61,6 +61,8 @@ import java.time.LocalDate
 @Composable
 fun WorkerShellScreen(
     viewModel: WorkerLedgerViewModel,
+    isCheckingUpdate: Boolean = false,
+    onCheckUpdate: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val today = viewModel.today()
@@ -129,10 +131,12 @@ fun WorkerShellScreen(
                                 user = state.user,
                                 reminderSettings = state.reminderSettings,
                                 pendingSyncCount = state.pendingSyncCount,
+                                isCheckingUpdate = isCheckingUpdate,
                                 onToggleReminder = viewModel::setReminderEnabled,
                                 onSelectHour = viewModel::setReminderHour,
                                 onTestNotification = viewModel::sendTestNotification,
                                 onManualSync = viewModel::syncAndRefresh,
+                                onCheckUpdate = onCheckUpdate,
                                 onRequestLogout = viewModel::requestLogout,
                             )
                         }

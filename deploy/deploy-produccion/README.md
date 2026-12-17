@@ -1,6 +1,6 @@
 # Despliegue de producción de `dhextras` (VPS Tecnomovil)
 
-- **Forma en `projects.yml`:** Solo API (`dominios: { api: <DOMINIO_API_PENDIENTE> }`, puertos sugeridos `[8141, 8142]` como siguiente par libre tras `beront`, `base: postgres`, `salud: /health`).
+- **Forma en `projects.yml`:** Solo API (`dominios: { api: dhextras.ochylabs.top }`, puertos `[8141, 8142]`, `base: postgres`, `salud: /health`).
 - **Imagen:** construida desde `backend/Dockerfile` (contexto `.`) por GitHub Actions en `oven/bun:1-alpine`, usuario sin privilegios `10001:10001`, sistema de archivos `read_only: true`.
 - **Salud:** `GET /health` responde `200 {"status":"ok"}` en `< 100 ms` sin base de datos ni autenticación.
 - **Healthcheck en contenedor:** usa `bun -e "fetch('http://127.0.0.1:8000/health')..."` (herramienta incluida en la imagen final, sin instalar `curl` ni `wget`).
@@ -28,6 +28,9 @@ No existe registro público de cuentas. Para crear (o rotar la clave de) la cuen
 docker exec -it dhextras-<color>-app-1 bun run create-superadmin
 ```
 
-## Pendiente antes del primer PR a `infra-vps-tecnomovil`
-1. Confirmar el dominio final de la API en `projects.yml` y reemplazar el marcador `https://api.dhextras.PENDIENTE/health` en `.github/workflows/deploy.yml`.
-2. Confirmar el par de puertos asignado (`[8141, 8142]` sugerido tras `beront`).
+## Alta en el VPS (resumen)
+1. Registrar `dhextras` en `infra-vps-tecnomovil/projects.yml` (`dhextras.ochylabs.top`, puertos `[8141, 8142]`).
+2. Crear registro DNS `A` `dhextras` (Proxied) en Cloudflare bajo `ochylabs.top` (reutiliza certificado Origin `*.ochylabs.top`).
+3. Ejecutar `sudo vps-new-project dhextras` en el VPS, rellenar `/srv/apps/dhextras/.env` y autorizar la clave SSH de CI.
+4. Cargar los 7 secrets de GitHub Actions en `gochoag/dhextras` y hacer merge a `main`.
+5. Crear el superadmin interactivo con `docker exec -it dhextras-<color>-app-1 bun run create-superadmin`.

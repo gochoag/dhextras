@@ -146,6 +146,28 @@
     <string name="alerts_setup_battery_button">Permitir sin ahorro de batería</string>
     <string name="alerts_setup_battery_done">Batería sin restricciones</string>
 
+    <!-- In-App Auto-Update (PROTO-003 v1) -->
+    <string name="update_version_row">Versión de la app: %1$s</string>
+    <string name="update_check_button">Buscar actualización</string>
+    <string name="update_checking_button">Buscando…</string>
+    <string name="update_up_to_date">Ya tienes la última versión.</string>
+    <string name="update_check_failed">No se pudo buscar actualización. Revisa tu internet.</string>
+    <string name="update_version_pill">Nueva versión %1$s</string>
+    <string name="update_version_short_pill">Versión %1$s</string>
+    <string name="update_available_title">Hay una versión nueva disponible</string>
+    <string name="update_available_body">Se instalará directo aquí, sin salir de la app. No perderás tus registros.</string>
+    <string name="update_action_now">Actualizar ahora</string>
+    <string name="update_action_later">Más tarde</string>
+    <string name="update_downloading_title">Descargando actualización</string>
+    <string name="update_downloading_body">Espera un momento sin cerrar la app…</string>
+    <string name="update_progress_percent">%1$d%%</string>
+    <string name="update_permission_title">Activa el permiso para actualizar</string>
+    <string name="update_permission_body">Solo se pide 1 vez: activa «Permitir de esta fuente» y vuelve atrás para instalar automáticamente.</string>
+    <string name="update_permission_button">Permitir instalar actualización</string>
+    <string name="update_error_title">No se pudo descargar</string>
+    <string name="update_error_no_internet">Revisa tu señal de internet e intenta de nuevo.</string>
+    <string name="update_error_generic">No se pudo completar la descarga. Intenta otra vez.</string>
+
     <string name="account_section_title">Tu cuenta</string>
     <string name="account_name_row">Nombre: %1$s</string>
     <string name="account_username_row">Usuario: %1$s</string>
