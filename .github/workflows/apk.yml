@@ -1,0 +1,112 @@
+# Compiles and signs the release Android APK and publishes it to GitHub Releases on every android/ change in main.
+# The APK queries releases/latest on cold start, foreground resume (ON_RESUME), and reconnect:
+# if tag build-N has N > BuildConfig.VERSION_CODE, it downloads and installs in-app without external links.
+name: APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "!android/**/*.md"
+      - ".github/workflows/apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-release
+  cancel-in-progress: false
+
+env:
+  API_BASE_URL: https://dhextras.ochylabs.top
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compute next monotonic version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName \
+            --jq '[.[].tagName | select(test("^build-[1-9][0-9]*$")) | ltrimstr("build-") | tonumber] | max // 0')
+          code=$((last + 1))
+          name="1.0.${code}"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Publishing build-$code (v$name)"
+
+      - name: Prepare Android release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "::error::Missing secret ANDROID_KEYSTORE_BASE64"; exit 1; }
+          test -n "$KEYSTORE_PASSWORD" || { echo "::error::Missing secret ANDROID_KEYSTORE_PASSWORD"; exit 1; }
+          test -n "$KEY_ALIAS" || { echo "::error::Missing secret ANDROID_KEY_ALIAS"; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "::error::Missing secret ANDROID_KEY_PASSWORD"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > app/release.jks
+
+      - name: Run unit tests and build signed release APK
+        env:
+          ANDROID_KEYSTORE_PATH: release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleRelease \
+            -PDHEXTRAS_API_BASE_URL="$API_BASE_URL" \
+            -PDHEXTRAS_VERSION_CODE="${{ steps.version.outputs.code }}" \
+            -PDHEXTRAS_VERSION_NAME="${{ steps.version.outputs.name }}"
+
+      - name: Verify APK signature and generate SHA-256 checksum
+        run: |
+          APK_PATH="app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK_PATH" || { echo "::error::Signed app-release.apk not found"; exit 1; }
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose "$APK_PATH"
+          cp "$APK_PATH" dhextras.apk
+          sha256sum dhextras.apk > dhextras.apk.sha256
+          cat dhextras.apk.sha256
+
+      - name: Publish GitHub Release atomically
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          TAG="build-${{ steps.version.outputs.code }}"
+          TITLE="DH Extras v${{ steps.version.outputs.name }}"
+          gh release create "$TAG" dhextras.apk dhextras.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$TITLE" \
+            --notes "${COMMIT_MSG:-Nueva versión de DH Extras}" \
+            --draft
+          gh release edit "$TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+
+      - name: Clean up signing materials
+        if: always()
+        run: |
+          rm -f key.properties app/release.jks dhextras.apk dhextras.apk.sha256

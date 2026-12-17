@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.dhextras.app.BuildConfig
 import com.dhextras.app.R
 import com.dhextras.app.core.data.reminder.ReminderNotificationHelper
 import com.dhextras.app.core.domain.ReminderSettings
@@ -61,10 +62,12 @@ fun AlertsContent(
     user: UserProfile,
     reminderSettings: ReminderSettings,
     pendingSyncCount: Int,
+    isCheckingUpdate: Boolean = false,
     onToggleReminder: (Boolean) -> Unit,
     onSelectHour: (Int) -> Unit,
     onTestNotification: () -> Unit,
     onManualSync: () -> Unit,
+    onCheckUpdate: () -> Unit = {},
     onRequestLogout: () -> Unit,
 ) {
     val palette = LocalWorldPalette.current
@@ -298,6 +301,22 @@ fun AlertsContent(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+
+            Text(
+                text = stringResource(R.string.update_version_row, BuildConfig.VERSION_NAME),
+                style = DhTextStyles.LabelMedium.copy(fontFeatureSettings = "tnum"),
+                color = palette.inkVariant,
+            )
+
+            OutlinedActionButton(
+                text = stringResource(
+                    if (isCheckingUpdate) R.string.update_checking_button else R.string.update_check_button,
+                ),
+                icon = DhIcons.Refresh,
+                onClick = onCheckUpdate,
+                enabled = !isCheckingUpdate,
+                modifier = Modifier.fillMaxWidth(),
+            )
 
             DangerOutlinedButton(
                 text = stringResource(R.string.account_logout),

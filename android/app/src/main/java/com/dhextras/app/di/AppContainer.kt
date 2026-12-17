@@ -16,6 +16,9 @@ import com.dhextras.app.core.data.security.EncryptedSessionStore
 import com.dhextras.app.core.data.security.SessionStore
 import com.dhextras.app.core.data.sync.SyncScheduler
 import com.dhextras.app.core.data.sync.WorkManagerSyncScheduler
+import com.dhextras.app.core.data.update.AppUpdateRepository
+import com.dhextras.app.core.data.update.GitHubAppUpdateRepository
+import com.dhextras.app.core.ui.components.AppUpdateController
 import com.dhextras.app.core.domain.AppClock
 import com.dhextras.app.core.domain.AppError
 import com.dhextras.app.core.domain.SystemAppClock
@@ -49,6 +52,11 @@ class AppContainer(context: Context) {
     val reminderSettingsStore: ReminderSettingsStore = SharedPrefsReminderSettingsStore(appContext)
     val reminderScheduler: ReminderScheduler = AlarmManagerReminderScheduler(appContext)
     val syncScheduler: SyncScheduler = WorkManagerSyncScheduler(appContext)
+    val appUpdateRepository: AppUpdateRepository = GitHubAppUpdateRepository(appContext)
+    val appUpdateController: AppUpdateController = AppUpdateController(
+        repository = appUpdateRepository,
+        currentVersionCode = BuildConfig.VERSION_CODE,
+    )
 
     private val _sessionInvalidationEvents = MutableSharedFlow<AppError>(extraBufferCapacity = 1)
     val sessionInvalidationEvents: SharedFlow<AppError> = _sessionInvalidationEvents.asSharedFlow()
